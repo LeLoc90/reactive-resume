@@ -26,6 +26,13 @@ msgstr "· hora de {0}"
 
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
+msgid "“{0}” archived"
+msgstr "Se ha archivado «{0}»"
+
+#. placeholder {0}: document.name
+#. placeholder {0}: item.name
+#: src/features/documents/archive.tsx
+#: src/features/documents/shared.tsx
 msgid "“{0}” moved to Trash"
 msgstr "“{0}” movido a la Papelera"
 
@@ -33,6 +40,11 @@ msgstr "“{0}” movido a la Papelera"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "“{0}” stops being your primary resume."
 msgstr "«{0}» dejará de ser tu currículum principal."
+
+#. placeholder {0}: document.name
+#: src/features/documents/shared.tsx
+msgid "“{0}” was already archived"
+msgstr "«{0}» ya estaba en la sección de archivos"
 
 #: src/features/builder/check/issues.ts
 msgid "“{title}” isn't a heading systems look for"
@@ -417,6 +429,10 @@ msgstr "{host}, con la clave de tu servidor"
 msgid "{kind} · {days} days left"
 msgstr "{kind} · quedan {days} días"
 
+#: src/features/documents/archive.tsx
+msgid "{kind} · archived {date}"
+msgstr "{kind} · archivado el {date}"
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "{length} min"
 msgstr "{length} min"
@@ -750,10 +766,6 @@ msgstr "añadir un resultado"
 msgid "Add a result"
 msgstr "Agregar un resultado"
 
-#: src/features/career/facts.tsx
-msgid "Add a resume first."
-msgstr "Añade primero un currículum."
-
 #: src/features/public/ats-messages.ts
 msgid "Add a section headed \"Education\". Many systems have a required education field."
 msgstr "Añada una sección titulada \"Education\". Muchos sistemas tienen un campo de educación obligatorio."
@@ -944,10 +956,6 @@ msgstr "Añadido {0} en {1}"
 #: src/features/career/model.ts
 msgid "Added by you"
 msgstr "Añadido por ti"
-
-#: src/features/career/facts.tsx
-msgid "Added facts from your resume. Edit or forget any of them."
-msgstr "Se han añadido datos de tu currículum. Puedes editarlos u olvidarlos."
 
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
@@ -1167,6 +1175,26 @@ msgstr "Solicitar"
 #: src/features/settings/AccessScreens.tsx
 msgid "Apps using it stop working at once. This can't be undone; make a new key if you need one."
 msgstr "Las aplicaciones que la usen dejarán de funcionar de inmediato. No se puede deshacer; crea una clave nueva si la necesitas."
+
+#: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
+#: src/features/documents/library.tsx
+#: src/features/documents/search.tsx
+msgid "Archive"
+msgstr "Archivo"
+
+#. placeholder {0}: archived.data.length
+#: src/features/documents/library.tsx
+msgid "Archive · {0}"
+msgstr "Archivo · {0}"
+
+#: src/features/documents/archive.tsx
+msgid "Archive a resume or cover letter to put it away without deleting it. It stays here until you unarchive it."
+msgstr "Archiva un currículum o una carta de presentación para guardarlos sin eliminarlos. Se quedarán aquí hasta que los desarchives."
+
+#: src/features/documents/archive.tsx
+msgid "Archived documents are hidden and not shared. They stay here until you unarchive them."
+msgstr "Los documentos archivados se ocultan y dejan de compartirse. Se quedan aquí hasta que los desarchives."
 
 #: src/features/builder/shared/model.ts
 msgid "Area of study"
@@ -1472,6 +1500,7 @@ msgstr "No se puede acceder a {host}"
 #: src/features/career/coach.tsx
 #: src/features/career/stories.tsx
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
@@ -1679,6 +1708,10 @@ msgstr "Elige otro archivo"
 #: src/features/public/ats.tsx
 msgid "Choose another PDF"
 msgstr "Elegir otro PDF"
+
+#: src/features/career/resume-facts.tsx
+msgid "Choose another resume"
+msgstr "Elegir otro currículum"
 
 #: src/data/workspace.ts
 msgid "Choose audio up to 2 MB."
@@ -2016,6 +2049,10 @@ msgstr "¿Podríais indicarme en qué punto está el proceso para el puesto de {
 msgid "Couldn't add it to your calendar. Try again from the interview."
 msgstr "No se ha podido añadir a tu calendario. Vuelve a intentarlo desde la entrevista."
 
+#: src/features/documents/shared.tsx
+msgid "Couldn't archive the document. Try again."
+msgstr "No se ha podido archivar el documento. Inténtalo de nuevo."
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "No se ha podido adjuntar el PDF de la oferta de empleo. Inténtalo de nuevo."
@@ -2110,9 +2147,17 @@ msgstr "No se ha podido importar el archivo. Comprueba que sea un CSV y vuelve a
 msgid "Couldn't import the file. Your file is kept. Try again."
 msgstr "No se ha podido importar el archivo. El archivo se conserva. Volver a intentarlo."
 
+#: src/features/documents/archive.tsx
+msgid "Couldn't load Archive. Try again."
+msgstr "No se ha podido cargar el archivo. Inténtalo de nuevo."
+
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "No se han podido cargar las aplicaciones conectadas. Vuelve a intentarlo."
+
+#: src/features/career/resume-facts.tsx
+msgid "Couldn't load or save resume facts. Try again."
+msgstr "No se pudieron cargar o guardar los hechos del currículum. Inténtalo de nuevo."
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't load the document. Try again."
@@ -2178,6 +2223,10 @@ msgstr "No se ha podido mover a la papelera. Volver a intentarlo."
 msgid "Couldn't move the document to Trash. Try again."
 msgstr "No se pudo mover el documento a la Papelera. Inténtalo de nuevo."
 
+#: src/features/documents/archive.tsx
+msgid "Couldn't move the document to Trash. Unlock it first if it's locked."
+msgstr "No se ha podido mover el documento a la papelera. Si está bloqueado, desbloquéalo primero."
+
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "No se ha podido abrir ese archivo. Volver a intentarlo."
@@ -2212,10 +2261,6 @@ msgstr "No se ha podido leer el archivo. El archivo se conserva."
 msgid "Couldn't read this posting. Paste the posting text instead, or fill in the details."
 msgstr "No se ha podido leer esta oferta de empleo. Pega el texto de la oferta o rellena los datos."
 
-#: src/features/career/facts.tsx
-msgid "Couldn't read your resume. Try again."
-msgstr "No se ha podido leer tu currículum. Vuelve a intentarlo."
-
 #: src/features/applications/StageSheet.tsx
 msgid "Couldn't record submission. Try again."
 msgstr "No se pudo registrar el envío. Intentar otra vez."
@@ -2240,6 +2285,7 @@ msgstr "No se ha podido restaurar. Abrir la papelera para volver a intentarlo."
 msgid "Couldn't restore the document. Try again in Trash."
 msgstr "No se ha podido restaurar el documento. Volver a intentarlo en la papelera."
 
+#: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 msgid "Couldn't restore the document. Try again."
 msgstr "No se pudo restaurar el documento. Inténtalo de nuevo."
@@ -2351,6 +2397,11 @@ msgstr "No se ha podido transcribir la grabación. Se conserva en este dispositi
 msgid "Couldn't turn off the link. Try again."
 msgstr "No se pudo desactivar el enlace. Vuelve a intentarlo."
 
+#: src/features/documents/archive.tsx
+#: src/features/documents/shared.tsx
+msgid "Couldn't unarchive the document. Try again."
+msgstr "No se ha podido desarchivar el documento. Inténtalo de nuevo."
+
 #: src/features/builder/share/password-screen.tsx
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
@@ -2377,6 +2428,7 @@ msgstr "No se pudo verificar tu código de respaldo. Revisa el código e intént
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
@@ -2403,6 +2455,10 @@ msgstr "Crear una cuenta"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "Crear y cambiar documentos, candidaturas y tu perfil."
+
+#: src/features/career/resume-facts.tsx
+msgid "Create or import a resume in Documents first."
+msgstr "Primero crea o importa un currículum en Documentos."
 
 #: src/features/documents/import.tsx
 msgid "Create resume"
@@ -2678,6 +2734,7 @@ msgid "Discovery uses the web-search connection configured by your server admini
 msgstr "El descubrimiento usa la conexión de búsqueda web configurada por la administración del servidor."
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
 msgid "Dismiss"
@@ -3099,6 +3156,7 @@ msgid "Exporting…"
 msgstr "Exportando…"
 
 #: src/features/career/facts.tsx
+#: src/features/career/resume-facts.tsx
 msgid "Fact"
 msgstr "Dato"
 
@@ -3330,6 +3388,10 @@ msgstr "Forma libre"
 msgid "From “{0} · {1}” and {2} Knowledge facts · {checkedLine}"
 msgstr "De «{0} · {1}» y {2} datos de Conocimientos · {checkedLine}"
 
+#: src/features/career/resume-facts.tsx
+msgid "from “{quote}”"
+msgstr "de «{quote}»"
+
 #. placeholder {0}: new Intl.NumberFormat(i18n.locale, { style: "currency", currency: salary.currency, maximumFractionDigits: 0 }).format(salary.amount)
 #: src/features/settings/ProfileScreen.tsx
 msgid "From {0}"
@@ -3490,6 +3552,10 @@ msgstr "Ocultar sección"
 #: src/features/builder/check/issues.ts
 msgid "Hide the photo"
 msgstr "Ocultar la foto"
+
+#: src/features/documents/actions.tsx
+msgid "Hides it and stops sharing until you unarchive it"
+msgstr "Oculta el documento y deja de compartirlo hasta que lo desarchives"
 
 #: src/render/letter-words.ts
 msgid "Hiring team"
@@ -4129,6 +4195,10 @@ msgstr "Bloqueado"
 msgid "Locked. Unlock it from ··· on the resume."
 msgstr "Bloqueado. Desbloquear desde ··· en el currículum."
 
+#: src/features/documents/archive.tsx
+msgid "Locked. Unlock it to move it to Trash."
+msgstr "Bloqueado. Desbloquea el documento para moverlo a la papelera."
+
 #: src/features/system/content.ts
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Log follow-up"
@@ -4417,6 +4487,7 @@ msgstr "Mover a la papelera"
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/DetailScreen.tsx
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 msgid "Move to Trash"
 msgstr "Mover a la papelera"
@@ -4719,10 +4790,6 @@ msgid "No export yet · Export first"
 msgstr "Aún sin exportación · exportar primero"
 
 #: src/features/career/facts.tsx
-msgid "No facts found in your resume."
-msgstr "No se han encontrado datos en tu currículum."
-
-#: src/features/career/facts.tsx
 msgid "No facts match. Try another word or type."
 msgstr "No hay datos que coincidan. Prueba con otra palabra o tipo."
 
@@ -4821,6 +4888,10 @@ msgstr "Aún no hay historias"
 #: src/features/workspace/PrepScreen.tsx
 msgid "No story yet · add one"
 msgstr "Aún no hay relato · añadir uno"
+
+#: src/features/career/resume-facts.tsx
+msgid "No supported excerpts found. Add a fact manually or choose another resume."
+msgstr "No se encontraron fragmentos compatibles. Añade un hecho manualmente o elige otro currículum."
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "No terms stood out in this posting."
@@ -5559,6 +5630,10 @@ msgstr "Página anterior"
 msgid "Previous week"
 msgstr "Semana anterior"
 
+#: src/features/career/resume-facts.tsx
+msgid "Previously forgotten"
+msgstr "Olvidado anteriormente"
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Primary resume"
 msgstr "Currículum principal"
@@ -5646,6 +5721,7 @@ msgid "Publisher"
 msgstr "Editor"
 
 #: src/features/career/facts.tsx
+#: src/features/career/resume-facts.tsx
 msgid "Pull facts from my resume"
 msgstr "Extraer hechos de mi currículum"
 
@@ -5668,6 +5744,10 @@ msgstr "Preguntas para hacerles"
 #: src/features/settings/providers.ts
 msgid "Rate limited"
 msgstr "Límite de solicitudes alcanzado"
+
+#: src/features/career/resume-facts.tsx
+msgid "Re-add this forgotten fact: {text}"
+msgstr "Volver a añadir este hecho olvidado: {text}"
 
 #: src/features/public/ats-messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -6093,6 +6173,7 @@ msgstr "Resultado"
 #: src/features/applications/StageSheet.tsx
 #: src/features/career/schedules.tsx
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
@@ -6137,6 +6218,7 @@ msgstr "Currículums"
 #: src/features/career/shared.tsx
 #: src/features/career/stories.tsx
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
@@ -6170,6 +6252,10 @@ msgstr "Revisar y reanudar"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Review it"
 msgstr "Revisarlo"
+
+#: src/features/career/resume-facts.tsx
+msgid "Review resume facts"
+msgstr "Revisar los hechos del currículum"
 
 #: src/data/career-tools.ts
 msgid "Review the offer first."
@@ -6313,6 +6399,10 @@ msgstr "Guardar entrevista"
 msgid "Save job"
 msgstr "Guardar trabajo"
 
+#: src/features/career/resume-facts.tsx
+msgid "Save selected facts"
+msgstr "Guardar los hechos seleccionados"
+
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
 msgstr "Guarde el archivo con todas las páginas en posición vertical."
@@ -6320,6 +6410,10 @@ msgstr "Guarde el archivo con todas las páginas en posición vertical."
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Save these offer terms to compare. Opens in Career → Offers."
 msgstr "Guarda estas condiciones de la oferta para compararlas. Se abre en Carrera → Ofertas."
+
+#: src/features/career/resume-facts.tsx
+msgid "Save this fact: {text}"
+msgstr "Guardar este hecho: {text}"
 
 #: src/features/builder/download/download-screen.tsx
 msgid "Save to Files"
@@ -6362,6 +6456,10 @@ msgstr "Guardado en Archivos"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved to Knowledge as a fact"
 msgstr "Guardado en Conocimiento como hecho"
+
+#: src/features/career/resume-facts.tsx
+msgid "Saved: {saved}. Skipped: {skipped}. Existing, corrected or switched-off facts stay unchanged."
+msgstr "Guardados: {saved}. Omitidos: {skipped}. Los hechos existentes, corregidos o desactivados no cambian."
 
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
@@ -6805,6 +6903,10 @@ msgstr "No se pudieron leer algunos detalles del empleo. Rellena el puesto y la 
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "Algunas líneas se almacenan fuera del orden de lectura."
+
+#: src/features/career/resume-facts.tsx
+msgid "Some resume text was left out; add other facts yourself."
+msgstr "Se omitió parte del texto del currículum; añade tú otros hechos."
 
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -7534,6 +7636,10 @@ msgstr "Este currículum está bloqueado. Desbloquéalo para hacer cambios."
 msgid "This resume is long."
 msgstr "Este currículum es largo."
 
+#: src/features/career/resume-facts.tsx
+msgid "This resume is no longer current. Choose a resume and review it again."
+msgstr "Este currículum ya no está actualizado. Elige un currículum y vuelve a revisarlo."
+
 #: src/features/public/resume.tsx
 msgid "This resume is password protected. Open its public link in your browser to enter the password."
 msgstr "Este currículum está protegido con contraseña. Abrir su enlace público en el navegador para introducirla."
@@ -7781,6 +7887,15 @@ msgstr "Nombre escrito"
 msgid "Typography"
 msgstr "Tipografía"
 
+#: src/features/documents/archive.tsx
+msgid "Unarchive"
+msgstr "Desarchivar"
+
+#. placeholder {0}: item.name
+#: src/features/documents/archive.tsx
+msgid "Unarchived “{0}”"
+msgstr "Se ha desarchivado «{0}»"
+
 #: src/features/applications/actions.ts
 #: src/features/builder/assistant/proposals-screen.tsx
 #: src/features/builder/check/CheckScreen.tsx
@@ -7792,6 +7907,7 @@ msgstr "Tipografía"
 #: src/features/builder/shared/document.tsx
 #: src/features/builder/shared/entries.ts
 #: src/features/career/facts.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"

@@ -45,6 +45,11 @@ msgstr ", {0}-ով"
 msgid "“{0}”"
 msgstr "«{0}»"
 
+#. placeholder {0}: isolate(document.name)
+#: src/features/documents/document-actions.tsx
+msgid "“{0}” archived"
+msgstr "«{0}»-ն արխիվացվեց"
+
 #. placeholder {0}: link.resumeName
 #. placeholder {1}: date(link.createdAt)
 #. placeholder {2}: statusLabel(link.status)
@@ -82,6 +87,11 @@ msgstr "«{0}»-ը դադարում է լինել ձեր հիմնական ռեզ
 #: src/features/documents/document-actions.tsx
 msgid "“{0}” unlocked"
 msgstr "«{0}»-ն ապակողպված է"
+
+#. placeholder {0}: isolate(document.name)
+#: src/features/documents/document-actions.tsx
+msgid "“{0}” was already archived"
+msgstr "«{0}»-ն արդեն արխիվացված էր"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "“{highlightTerm}”"
@@ -201,6 +211,11 @@ msgstr "{0, plural, one {# դիմումը թարմացվել է} other {# դիմ
 msgid "{0, plural, one {# application} other {# applications}}"
 msgstr "{0, plural, one {# դիմում} other {# դիմումներ}}"
 
+#. placeholder {0}: moved.count
+#: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# archived} other {# archived}}"
+msgstr "{0, plural, one {# փաստաթուղթ արխիվացվեց} other {# փաստաթուղթ արխիվացվեց}}"
+
 #. placeholder {0}: output.skipped.length
 #: src/features/assistant/conversation.tsx
 msgid "{0, plural, one {# change couldn't be prepared. Save your latest changes and ask again, or open Write to edit it directly.} other {# changes couldn't be prepared. Save your latest changes and ask again, or open Write to edit them directly.}}"
@@ -240,6 +255,11 @@ msgstr "{0, plural, one {# օր} other {# օր}}"
 #: src/features/documents/document-actions.tsx
 msgid "{0, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{0, plural, one {# փաստաթուղթը ընդմիշտ ջնջված է} other {# փաստաթղթերը ընդմիշտ ջնջված են}}"
+
+#. placeholder {0}: back.count
+#: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# document unarchived} other {# documents unarchived}}"
+msgstr "{0, plural, one {# փաստաթուղթ հանվեց արխիվից} other {# փաստաթուղթ հանվեց արխիվից}}"
 
 #. placeholder {0}: totals.documents
 #: src/features/trash/trash-page.tsx
@@ -501,8 +521,8 @@ msgstr "{0, plural, one {# օրվա համար} other {# օրով}}"
 
 #. placeholder {0}: drafts.length
 #: src/features/career/knowledge/resume-facts.tsx
-msgid "{0, plural, one {Found # fact you don't have yet} other {Found # facts you don't have yet}}"
-msgstr "{0, plural, one {Գտնվել է # փաստ, որը դեռ չունեք} other {Գտնվել են # փաստեր, որոնք դեռ չունեք}}"
+msgid "{0, plural, one {Found # resume excerpt} other {Found # resume excerpts}}"
+msgstr "{0, plural, one {Գտնվել է ռեզյումեի # հատված} other {Գտնվել են ռեզյումեի # հատվածներ}}"
 
 #. placeholder {0}: parsed.requirements.length
 #: src/features/applications/components/add-application-dialog.tsx
@@ -1113,6 +1133,14 @@ msgstr "{answerCount, plural, one {# գրավոր պատասխան} other {# գ�
 #: src/features/career/workspace/apply.tsx
 msgid "{answerCount} of {0} written"
 msgstr "գրված է {answerCount} {0}-ից"
+
+#: src/features/documents/documents-page.tsx
+msgid "{archiveCount, plural, one {# document} other {# documents}}"
+msgstr "{archiveCount, plural, one {# փաստաթուղթ} other {# փաստաթուղթ}}"
+
+#: src/features/documents/documents-page.tsx
+msgid "{archiveCount, plural, one {Archive has # document.} other {Archive has # documents.}}"
+msgstr "{archiveCount, plural, one {Արխիվում կա # փաստաթուղթ։} other {Արխիվում կա # փաստաթուղթ։}}"
 
 #: src/features/resume/editor/design/fit.ts
 msgid "{authored, plural, =1 {Couldn't fit on one page, even at 9 pt, so the design is back as it was. Add a page or shorten entries.} other {Couldn't fit on # pages, even at 9 pt, so the design is back as it was. Add a page or shorten entries.}}"
@@ -1758,6 +1786,10 @@ msgstr "{sections, plural, one {# բաժին} other {# բաժինները}}"
 msgid "{sent} sent {0}"
 msgstr "{sent} ուղարկված {0}"
 
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "{share} of the screen"
+msgstr "Էկրանի {share}"
+
 #. placeholder {0}: current.name
 #: src/features/resume/share/share-panel.tsx
 msgid "{shortLink} opens “{0}”"
@@ -1844,6 +1876,10 @@ msgstr "{title}-ը միացված է"
 #: src/features/career/today.tsx
 msgid "{title} is on · next {0}"
 msgstr "{title}-ը միացված է · հաջորդ {0}"
+
+#: src/features/resume/editor/write/outline.tsx
+msgid "{title} moved to {place}"
+msgstr "{title}-ը տեղափոխվել է՝ {place}"
 
 #. placeholder {0}: i18n.number(rows.length)
 #: src/features/resume/editor/write/outline.tsx
@@ -3642,9 +3678,48 @@ msgstr "Հավելվածներ, որոնք դուք թույլատրել եք՝ 
 msgid "Arabic"
 msgstr "արաբերեն"
 
+#: src/features/archive/archive-page.tsx
+#: src/features/command-palette/pages/navigation.tsx
+#: src/features/documents/document-actions.tsx
+#: src/features/documents/documents-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/archive.tsx
+msgid "Archive"
+msgstr "Արխիվ"
+
+#: src/features/archive/archive-page.tsx
+msgid "Archive a resume or cover letter to put it away without deleting it. It stays here until you unarchive it."
+msgstr "Արխիվացրեք ռեզյումեն կամ ուղեկցող նամակը, եթե ուզում եք այն մի կողմ դնել առանց ջնջելու։ Այն կմնա այստեղ, մինչև հանեք արխիվից։"
+
+#: src/features/archive/archive-page.tsx
+msgid "Archive is empty"
+msgstr "Արխիվը դատարկ է"
+
+#: src/features/command-palette/pages/navigation.tsx
+msgid "Archived"
+msgstr "Արխիվացված"
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Archived (closes it)"
 msgstr "Արխիվացված (փակում է)"
+
+#. placeholder {0}: i18n.date(item.archivedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
+msgid "Archived {0}"
+msgstr "Արխիվացվել է՝ {0}"
+
+#. placeholder {0}: i18n.number(documents.length)
+#: src/features/documents/document-actions.tsx
+msgid "Archived {archived} of {0}."
+msgstr "{0} փաստաթղթից {archived}-ն արխիվացվեց։"
+
+#: src/features/archive/archive-page.tsx
+msgid "Archived documents are hidden and not shared. They stay here until you unarchive them."
+msgstr "Արխիվացված փաստաթղթերը թաքցված են, և դրանք չեն համօգտագործվում։ Դրանք կմնան այստեղ, մինչև հանեք արխիվից։"
+
+#: src/features/archive/archive-page.tsx
+msgid "Archived today"
+msgstr "Արխիվացվել է այսօր"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Area of study"
@@ -4782,6 +4857,7 @@ msgstr "Ստուգեք կարդացածը: Ոչինչ չի ստեղծվում, �
 msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
 msgstr "Ստուգեք՝ արդյոք ծրագրաշարը կարող է կարդալ ձեր ռեզյումեն PDF: Ամբողջությամբ աշխատում է ձեր բրաուզերում, այնպես որ ձեր ֆայլը երբեք չի վերբեռնվում:"
 
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Check your connection and try again."
 msgstr "Ստուգեք ձեր կապը և նորից փորձեք:"
@@ -5854,6 +5930,14 @@ msgstr "Չհաջողվեց ավելացնել դիմումը: Նորից փոր�
 msgid "Couldn't add the passkey. Try again."
 msgstr "Չհաջողվեց ավելացնել passkey-ը։ Նորից փորձեք։"
 
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't archive the document. Try again."
+msgstr "Չհաջողվեց արխիվացնել փաստաթուղթը։ Նորից փորձեք։"
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't archive the selected documents. Try again."
+msgstr "Չհաջողվեց արխիվացնել ընտրված փաստաթղթերը։ Նորից փորձեք։"
+
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 msgid "Couldn't attach the file. Try again."
@@ -5941,9 +6025,13 @@ msgstr "Չհաջողվեց պատճենել ռեզյումեն: Նորից փո�
 msgid "Couldn't copy the transcript. Try again."
 msgstr "Չհաջողվեց պատճենել տեքստը: Նորից փորձեք:"
 
+#: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
+#: src/features/resume/stylesheet/toolbar.tsx
+#: src/features/settings/account/backup-codes.tsx
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't copy to the clipboard. Try again."
 msgstr "Չհաջողվեց պատճենել սեղմատախտակին: Նորից փորձեք:"
@@ -6081,6 +6169,10 @@ msgstr "Չհաջողվեց բեռնել AI կապեր: Ձեր պահպանված
 #: src/features/settings/ai/next-steps.tsx
 msgid "Couldn't load applications. Try again."
 msgstr "Չհաջողվեց բեռնել դիմումները: Նորից փորձեք:"
+
+#: src/features/archive/archive-page.tsx
+msgid "Couldn't load Archive"
+msgstr "Չհաջողվեց բեռնել արխիվը"
 
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't load connected applications. Refresh the page to try again."
@@ -6585,6 +6677,18 @@ msgstr "Չհաջողվեց միացնել երկքայլ հաստատումը: �
 msgid "Couldn't turn the connection on or off. Try again."
 msgstr "Չհաջողվեց միացնել կամ անջատել կապը: Նորից փորձեք:"
 
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive the document. Try again."
+msgstr "Չհաջողվեց փաստաթուղթը հանել արխիվից։ Նորից փորձեք։"
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive the selected documents. Try again."
+msgstr "Չհաջողվեց ընտրված փաստաթղթերը հանել արխիվից։ Նորից փորձեք։"
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive them. Try again."
+msgstr "Չհաջողվեց դրանք հանել արխիվից։ Նորից փորձեք։"
+
 #: src/features/career/coach-chat.tsx
 msgid "Couldn't undo that. Try again."
 msgstr "Չհաջողվեց հետարկել դա: Նորից փորձեք:"
@@ -6748,11 +6852,15 @@ msgid "Cover letter · kept as sent"
 msgstr "Ուղեկցող նամակ · պահվում է այնպես, ինչպես ուղարկվել է"
 
 #. placeholder {0}: i18n.date(item.document.editedAt, { day: "numeric", month: "short" })
+#. placeholder {0}: i18n.date(item.editedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Cover letter · last edited {0}"
 msgstr "Ուղեկցող նամակ · վերջին խմբագրված {0}"
 
+#. placeholder {0}: writtenFor(item)
 #. placeholder {0}: writtenFor(item.document)
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Cover letter · written for {0}"
 msgstr "Ուղեկցող նամակ · գրված է {0}-ի համար"
@@ -7351,6 +7459,10 @@ msgstr "Նկարագրություն"
 msgid "Description of role {0}"
 msgstr "Պաշտոնի նկարագրություն {0}"
 
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Deselect new facts"
+msgstr "Չեղարկել նոր փաստերի ընտրությունը"
+
 #: src/features/homepage/design.tsx
 #: src/features/homepage/header.tsx
 #: src/libs/resume/section.tsx
@@ -7815,6 +7927,10 @@ msgstr "Քաշեք {title} տեղափոխելու համար"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Drag to reposition and use the slider to zoom before uploading."
 msgstr "Քաշեք՝ դիրքը փոխելու համար և օգտագործեք սահիչը՝ վերբեռնելուց առաջ մեծացնելու համար:"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Drag to resize. Double-click to reset."
+msgstr "Քաշեք՝ չափը փոխելու համար։ Կրկնակի սեղմեք՝ վերականգնելու համար։"
 
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
@@ -12120,6 +12236,7 @@ msgstr "Լրացուցիչ ներբեռնման ձևաչափեր"
 
 #. placeholder {0}: item.name
 #. placeholder {0}: provider.label
+#: src/features/archive/archive-page.tsx
 #: src/features/settings/ai/providers.tsx
 #: src/features/trash/trash-page.tsx
 msgid "More for {0}"
@@ -12293,6 +12410,7 @@ msgstr "Անցեք դեպի կողային գոտի"
 #: src/features/applications/components/application-actions-menu.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/list-view.tsx
+#: src/features/archive/archive-page.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/documents/documents-page.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12483,6 +12601,10 @@ msgstr "Նեղ"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "narrow margins"
 msgstr "նեղ եզրեր"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Narrower"
+msgstr "Ավելի նեղ"
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "near-black text on white"
@@ -13085,6 +13207,10 @@ msgstr "Ոչ մի ընտրված փաստաթուղթ չի ջնջվել: Թար�
 msgid "No selected documents were restored. Refresh to see what remains."
 msgstr "Ոչ մի ընտրված փաստաթուղթ չի վերականգնվել: Թարմացրեք՝ տեսնելու, թե ինչ է մնում:"
 
+#: src/features/documents/document-actions.tsx
+msgid "No selected documents were unarchived. Refresh to see what remains."
+msgstr "Ընտրված փաստաթղթերից ոչ մեկը չհանվեց արխիվից։ Թարմացրեք էջը՝ տեսնելու, թե որոնք են մնացել։"
+
 #: src/features/ats-checker/messages.ts
 msgid "No skills section was found."
 msgstr "Հմտությունների բաժին չի գտնվել:"
@@ -13544,9 +13670,17 @@ msgstr "Առաջարկելու ոչինչ չկա:"
 msgid "Nothing to undo: it was already restored or deleted."
 msgstr "Չեղարկելու ոչինչ չկա. այն արդեն վերականգնվել կամ ջնջվել է:"
 
+#: src/features/documents/document-actions.tsx
+msgid "Nothing to undo: it was already unarchived or moved."
+msgstr "Չեղարկելու ոչինչ չկա․ փաստաթուղթն արդեն հանվել է արխիվից կամ տեղափոխվել է։"
+
 #: src/features/assistant/accept-on-copy.ts
 msgid "Nothing was applied; the edits are still waiting."
 msgstr "Ոչինչ չի կիրառվել; խմբագրումները դեռ սպասում են։"
+
+#: src/features/documents/document-actions.tsx
+msgid "Nothing was archived. Refresh to see what remains."
+msgstr "Ոչ մի փաստաթուղթ չարխիվացվեց։ Թարմացրեք էջը՝ տեսնելու, թե որոնք են մնացել։"
 
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing was heard. Try again, or type your answer."
@@ -15180,6 +15314,10 @@ msgstr "Նախորդ կաղապարը"
 msgid "Previous version"
 msgstr "Նախորդ տարբերակը"
 
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Previously forgotten"
+msgstr "Նախկինում մոռացված"
+
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Primary color"
 msgstr "Առաջնային գույն"
@@ -15508,6 +15646,11 @@ msgstr "Վազել {0} · արել է այս հարցազրույցի համար
 #: src/features/career/career-page.tsx
 msgid "Ranks follow-ups and deadlines"
 msgstr "Դասակարգում է հետագա գործողությունները և վերջնաժամկետները"
+
+#. placeholder {0}: item.text
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Re-add this forgotten fact: {0}"
+msgstr "Կրկին ավելացրեք այս մոռացված փաստը՝ {0}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -16473,6 +16616,10 @@ msgstr "Վերականգնել դիզայնը լռելյայն"
 msgid "Reset password"
 msgstr "Վերականգնել գաղտնաբառը"
 
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Reset width"
+msgstr "Վերականգնել լայնությունը"
+
 #. Email preview text. appName: Reactive Resume
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
@@ -16490,6 +16637,10 @@ msgstr "Վերականգնում է տառատեսակները, գույները
 #: src/features/auth/pages/reset-password.tsx
 msgid "Resetting your password…"
 msgstr "Գաղտնաբառը վերականգնվում է…"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Resize panel"
+msgstr "Փոխել վահանակի չափը"
 
 #: src/features/homepage/footer.tsx
 msgid "Resources"
@@ -16624,6 +16775,8 @@ msgid "Resume · kept as sent"
 msgstr "Ռեզյումե · պահվում է որպես ուղարկված"
 
 #. placeholder {0}: i18n.date(item.document.editedAt, { day: "numeric", month: "short" })
+#. placeholder {0}: i18n.date(item.editedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Resume · last edited {0}"
 msgstr "Ռեզյումե · վերջին խմբագրված {0}"
@@ -17835,6 +17988,7 @@ msgstr "Ընտրել"
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
 #. placeholder {0}: row.role
+#: src/features/archive/archive-page.tsx
 #: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
 #: src/features/trash/trash-page.tsx
@@ -17850,10 +18004,6 @@ msgstr "Ընտրեք {0} {1}-ում"
 #: src/components/typography/combobox.tsx
 msgid "Select a font…"
 msgstr "Ընտրեք տառատեսակ…"
-
-#: src/features/career/knowledge/resume-facts.tsx
-msgid "Select all"
-msgstr "Ընտրեք բոլորը"
 
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
@@ -17872,8 +18022,8 @@ msgid "Select an AI provider"
 msgstr "Ընտրեք AI մատակարար"
 
 #: src/features/career/knowledge/resume-facts.tsx
-msgid "Select none"
-msgstr "Ընտրեք ոչ մեկը"
+msgid "Select new facts"
+msgstr "Ընտրել նոր փաստերը"
 
 #: src/features/documents/documents-page.tsx
 msgid "Select this page"
@@ -17886,6 +18036,10 @@ msgstr "Ընտրել…"
 #: src/features/documents/documents-page.tsx
 msgid "Selected documents"
 msgstr "Ընտրված փաստաթղթեր"
+
+#: src/features/archive/archive-page.tsx
+msgid "Selected in Archive"
+msgstr "Ընտրված են արխիվում"
 
 #: src/features/trash/trash-page.tsx
 msgid "Selected in Trash"
@@ -20041,6 +20195,11 @@ msgstr "Գործատուն կարող է փոխել այն:"
 msgid "The end date is before the start date. Check both dates."
 msgstr "Ավարտի ամսաթիվը մեկնարկի ամսաթվից առաջ է: Ստուգեք երկու ամսաթվերը:"
 
+#. placeholder {0}: groupName(line.above, multiPage, twoColumns)
+#: src/features/resume/editor/write/outline.tsx
+msgid "the end of {0}"
+msgstr "{0}-ի վերջ"
+
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "The exported PDF"
 msgstr "Արտահանված PDF"
@@ -20124,6 +20283,10 @@ msgstr "կապակցված ուղեկցող նամակը"
 #: src/features/career/workspace/messages.tsx
 msgid "the linked resume"
 msgstr "կցված ռեզյումեն"
+
+#: src/features/resume/editor/write/outline.tsx
+msgid "the main column"
+msgstr "հիմնական սյունակ"
 
 #: src/features/career/workspace/saved.tsx
 msgid "the message"
@@ -20373,6 +20536,11 @@ msgstr "Ծառայությունը մերժել է API բանալին: Ստու�
 #: src/features/settings/ai/web-access.tsx
 msgid "The service's quota is used up. Check your plan with the service, or try again later."
 msgstr "Ծառայության քվոտան սպառված է։ Ստուգեք ձեր պլանը ծառայության հետ կամ փորձեք ավելի ուշ:"
+
+#. placeholder {0}: groupName(line.below, multiPage, twoColumns)
+#: src/features/resume/editor/write/outline.tsx
+msgid "the start of {0}"
+msgstr "{0}-ի սկիզբ"
 
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
@@ -21269,6 +21437,7 @@ msgid "Try a sample"
 msgstr "Փորձեք նմուշ"
 
 #: src/features/applications/components/application-detail-sheet.tsx
+#: src/features/archive/archive-page.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
 #: src/features/career/load-state.tsx
@@ -21543,6 +21712,20 @@ msgstr "Տիպագրություն"
 #: src/libs/locale.ts
 msgid "Ukrainian"
 msgstr "ուկրաիներեն"
+
+#: src/features/archive/archive-page.tsx
+msgid "Unarchive"
+msgstr "Հանել արխիվից"
+
+#. placeholder {0}: i18n.number(moved.count)
+#: src/features/documents/document-actions.tsx
+msgid "Unarchived {unarchived} of {0}."
+msgstr "{0} փաստաթղթից {unarchived}-ը հանվեց արխիվից։"
+
+#. placeholder {0}: i18n.number(documents.length)
+#: src/features/documents/document-actions.tsx
+msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
+msgstr "{0} փաստաթղթից {unarchived}-ը հանվեց արխիվից։ Թարմացրեք էջը և նորից փորձեք հանել արխիվում մնացած փաստաթղթերը։"
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"
@@ -22871,6 +23054,10 @@ msgstr "Լայն"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "wide margins"
 msgstr "լայն լուսանցքներ"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Wider"
+msgstr "Ավելի լայն"
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Width"

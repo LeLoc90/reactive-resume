@@ -19,6 +19,7 @@ import {
 	lt,
 	ne,
 	notExists,
+	or,
 	sql,
 } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
@@ -27,7 +28,7 @@ import { db } from "@reactive-resume/db/client";
 import * as schema from "@reactive-resume/db/schema";
 import { detachEmbeddedLetters } from "@reactive-resume/resume/cover-letter";
 import { applyResumePatches, describeResumePatchError, ResumePatchError } from "@reactive-resume/resume/patch";
-import { withWebPageCss } from "@reactive-resume/schema/resume/data";
+import { withSavedMetadata } from "@reactive-resume/schema/resume/data";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 import { isValidSlug } from "@reactive-resume/schema/resume/slug";
 import { generateId } from "@reactive-resume/utils/string";
@@ -39,6 +40,7 @@ import {
 } from "../agent/proposal-applications";
 import { assertAiOperations, readAiUsage } from "../ai/usage";
 import { adoptEmbeddedLetters } from "../cover-letters/embedded";
+import { isLive } from "../documents/live";
 import { idInUse, lockUser } from "../documents/ownership";
 import { enqueueStorageCleanup, reportStorageCleanupSummary, runStorageCleanup } from "../storage/cleanup";
 import { grantResumeAccess, hasResumeAccess } from "./access";
@@ -119,7 +121,8 @@ const otherPrimary = alias(schema.resume, "other_primary");
 async function claimPrimaryIfNone(tx: DbOrTx, input: { userId: string; resumeId: string }) {
 	try {
 		await tx.transaction(async (savepoint) => {
-			// A primary resume in Trash opens nothing and Share can't show it, so the role passes on.
+			// A primary resume in Trash or Archive opens nothing and Share can't show it, so the role passes on when
+			// another resume claims it. An archived primary that nothing replaces keeps the role for its unarchive.
 			await savepoint
 				.update(schema.resume)
 				.set({ isPrimary: false })
@@ -127,7 +130,7 @@ async function claimPrimaryIfNone(tx: DbOrTx, input: { userId: string; resumeId:
 					and(
 						eq(schema.resume.userId, input.userId),
 						eq(schema.resume.isPrimary, true),
-						isNotNull(schema.resume.trashedAt),
+						or(isNotNull(schema.resume.trashedAt), isNotNull(schema.resume.archivedAt)),
 					),
 				);
 			await savepoint
@@ -178,7 +181,7 @@ function assertValidPatchPointers(operation: JsonPatchOperation, index: number) 
 const activeResumeConditions = (id: string, userId: string) => [
 	eq(schema.resume.id, id),
 	eq(schema.resume.userId, userId),
-	isNull(schema.resume.trashedAt),
+	isLive(schema.resume),
 ];
 
 /** Matches an active resume (not in Trash) owned by the user. */
@@ -323,7 +326,7 @@ const tags = {
 		const result = await db
 			.select({ tags: schema.resume.tags })
 			.from(schema.resume)
-			.where(and(eq(schema.resume.userId, input.userId), isNull(schema.resume.trashedAt)));
+			.where(and(eq(schema.resume.userId, input.userId), isLive(schema.resume)));
 
 		return [...new Set(result.flatMap((tag) => tag.tags))].sort((a, b) => a.localeCompare(b));
 	},
@@ -609,8 +612,8 @@ export const resumeService = {
 			const updated = await resumeService.update({
 				id: input.resumeId,
 				userId: input.userId,
-				// A version saved without the web page's custom CSS is restored without it.
-				data: withWebPageCss(version.data),
+				// A version saved without the web page's custom CSS or a file name is restored without them.
+				data: withSavedMetadata(version.data),
 				aiOperationIds: version.aiOperationIds,
 				expectedUpdatedAt: current.updatedAt,
 				skipAutoSnapshot: true,
@@ -648,7 +651,7 @@ export const resumeService = {
 			.where(
 				and(
 					eq(schema.resume.userId, input.userId),
-					isNull(schema.resume.trashedAt),
+					isLive(schema.resume),
 					input.tags.length > 0 ? arrayContains(schema.resume.tags, input.tags) : undefined,
 				),
 			)
@@ -665,7 +668,10 @@ export const resumeService = {
 			.select({ ...resumeColumns, applicationId: schema.resume.applicationId })
 			.from(schema.resume)
 			// Read-only and owner-scoped, so resumes in Trash stay readable for their thumbnails; writes reject them.
-			.where(and(eq(schema.resume.id, input.id), eq(schema.resume.userId, input.userId)));
+			// Archived resumes read as not found until they are unarchived.
+			.where(
+				and(eq(schema.resume.id, input.id), eq(schema.resume.userId, input.userId), isNull(schema.resume.archivedAt)),
+			);
 
 		if (!resume) throw new ORPCError("NOT_FOUND");
 
@@ -884,6 +890,10 @@ export const resumeService = {
 				const savedCss = (existing.data as ResumeData | null)?.metadata?.web?.css;
 				if (normalizedData && savedCss && normalizedData.metadata.web?.css === undefined)
 					normalizedData.metadata.web = { showCredit: true, ...normalizedData.metadata.web, css: savedCss };
+				// The same for the download file name: apps built before it drop `metadata.fileName`.
+				const savedFileName = (existing.data as ResumeData | null)?.metadata?.fileName;
+				if (normalizedData && savedFileName && normalizedData.metadata.fileName === undefined)
+					normalizedData.metadata.fileName = savedFileName;
 				if (normalizedData)
 					await adoptEmbeddedLetters(tx, {
 						userId: input.userId,

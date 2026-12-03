@@ -45,6 +45,11 @@ msgstr ", 참석: {0}"
 msgid "“{0}”"
 msgstr "“{0}”"
 
+#. placeholder {0}: isolate(document.name)
+#: src/features/documents/document-actions.tsx
+msgid "“{0}” archived"
+msgstr "“{0}” 항목을 보관했습니다"
+
 #. placeholder {0}: link.resumeName
 #. placeholder {1}: date(link.createdAt)
 #. placeholder {2}: statusLabel(link.status)
@@ -82,6 +87,11 @@ msgstr "“{0}” 이력서가 더 이상 대표 이력서가 아니게 됩니�
 #: src/features/documents/document-actions.tsx
 msgid "“{0}” unlocked"
 msgstr "“{0}” 잠금 해제"
+
+#. placeholder {0}: isolate(document.name)
+#: src/features/documents/document-actions.tsx
+msgid "“{0}” was already archived"
+msgstr "“{0}” 항목은 이미 보관되어 있습니다"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "“{highlightTerm}”"
@@ -201,6 +211,11 @@ msgstr "{0, plural, one {지원 #건이 업데이트되었습니다} other {지�
 msgid "{0, plural, one {# application} other {# applications}}"
 msgstr "{0, plural, other {지원 #건}}"
 
+#. placeholder {0}: moved.count
+#: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# archived} other {# archived}}"
+msgstr "{0, plural, other {#개를 보관했습니다}}"
+
 #. placeholder {0}: output.skipped.length
 #: src/features/assistant/conversation.tsx
 msgid "{0, plural, one {# change couldn't be prepared. Save your latest changes and ask again, or open Write to edit it directly.} other {# changes couldn't be prepared. Save your latest changes and ask again, or open Write to edit them directly.}}"
@@ -240,6 +255,11 @@ msgstr "{0, plural, one {# 데이} other {#일}}"
 #: src/features/documents/document-actions.tsx
 msgid "{0, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{0, plural, other {서류 #개를 영구 삭제했습니다}}"
+
+#. placeholder {0}: back.count
+#: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# document unarchived} other {# documents unarchived}}"
+msgstr "{0, plural, other {서류 #개의 보관을 해제했습니다}}"
 
 #. placeholder {0}: totals.documents
 #: src/features/trash/trash-page.tsx
@@ -501,8 +521,8 @@ msgstr "{0, plural, one {# 데이용} other {#일 동안}}"
 
 #. placeholder {0}: drafts.length
 #: src/features/career/knowledge/resume-facts.tsx
-msgid "{0, plural, one {Found # fact you don't have yet} other {Found # facts you don't have yet}}"
-msgstr "{0, plural, other {아직 없는 사실 #개를 찾았습니다}}"
+msgid "{0, plural, one {Found # resume excerpt} other {Found # resume excerpts}}"
+msgstr "{0, plural, other {이력서 발췌문 #개를 찾았습니다}}"
 
 #. placeholder {0}: parsed.requirements.length
 #: src/features/applications/components/add-application-dialog.tsx
@@ -1113,6 +1133,14 @@ msgstr "{answerCount, plural, other {작성된 답변 #개}}"
 #: src/features/career/workspace/apply.tsx
 msgid "{answerCount} of {0} written"
 msgstr "{0}개 중 {answerCount}개 작성됨"
+
+#: src/features/documents/documents-page.tsx
+msgid "{archiveCount, plural, one {# document} other {# documents}}"
+msgstr "{archiveCount, plural, other {서류 #개}}"
+
+#: src/features/documents/documents-page.tsx
+msgid "{archiveCount, plural, one {Archive has # document.} other {Archive has # documents.}}"
+msgstr "{archiveCount, plural, other {보관함에 서류가 #개 있습니다.}}"
 
 #: src/features/resume/editor/design/fit.ts
 msgid "{authored, plural, =1 {Couldn't fit on one page, even at 9 pt, so the design is back as it was. Add a page or shorten entries.} other {Couldn't fit on # pages, even at 9 pt, so the design is back as it was. Add a page or shorten entries.}}"
@@ -1758,6 +1786,10 @@ msgstr "{sections, plural, one {# 섹션} other {# 섹션}}"
 msgid "{sent} sent {0}"
 msgstr "{sent}개 보냄 {0}"
 
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "{share} of the screen"
+msgstr "화면의 {share}"
+
 #. placeholder {0}: current.name
 #: src/features/resume/share/share-panel.tsx
 msgid "{shortLink} opens “{0}”"
@@ -1844,6 +1876,10 @@ msgstr "{title} 켜짐"
 #: src/features/career/today.tsx
 msgid "{title} is on · next {0}"
 msgstr "{title} 켜짐 · 다음 {0}"
+
+#: src/features/resume/editor/write/outline.tsx
+msgid "{title} moved to {place}"
+msgstr "{title}을(를) {place}(으)로 옮겼습니다"
 
 #. placeholder {0}: i18n.number(rows.length)
 #: src/features/resume/editor/write/outline.tsx
@@ -3642,9 +3678,48 @@ msgstr "로그인하여 허용한 앱입니다. 연결을 해제하면 즉시 �
 msgid "Arabic"
 msgstr "아랍어"
 
+#: src/features/archive/archive-page.tsx
+#: src/features/command-palette/pages/navigation.tsx
+#: src/features/documents/document-actions.tsx
+#: src/features/documents/documents-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/archive.tsx
+msgid "Archive"
+msgstr "보관"
+
+#: src/features/archive/archive-page.tsx
+msgid "Archive a resume or cover letter to put it away without deleting it. It stays here until you unarchive it."
+msgstr "이력서나 커버레터를 삭제하지 않고 따로 두려면 보관하세요. 보관을 해제할 때까지 여기에 남습니다."
+
+#: src/features/archive/archive-page.tsx
+msgid "Archive is empty"
+msgstr "보관함이 비어 있습니다"
+
+#: src/features/command-palette/pages/navigation.tsx
+msgid "Archived"
+msgstr "보관됨"
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Archived (closes it)"
 msgstr "보관됨(닫음)"
+
+#. placeholder {0}: i18n.date(item.archivedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
+msgid "Archived {0}"
+msgstr "{0}에 보관"
+
+#. placeholder {0}: i18n.number(documents.length)
+#: src/features/documents/document-actions.tsx
+msgid "Archived {archived} of {0}."
+msgstr "{0}개 중 {archived}개를 보관했습니다."
+
+#: src/features/archive/archive-page.tsx
+msgid "Archived documents are hidden and not shared. They stay here until you unarchive them."
+msgstr "보관된 서류는 숨겨지며 공유가 중단됩니다. 보관을 해제할 때까지 여기에 남습니다."
+
+#: src/features/archive/archive-page.tsx
+msgid "Archived today"
+msgstr "오늘 보관됨"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Area of study"
@@ -4782,6 +4857,7 @@ msgstr "읽어 들인 내용을 확인하세요. 이력서 만들기를 선택�
 msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
 msgstr "소프트웨어가 이력서 PDF를 읽을 수 있는지 확인하세요. 브라우저에서 완전히 실행되므로 파일이 업로드되지 않습니다."
 
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Check your connection and try again."
 msgstr "연결을 확인하고 다시 시도하세요."
@@ -5854,6 +5930,14 @@ msgstr "지원을 추가할 수 없습니다. 다시 시도해 보세요."
 msgid "Couldn't add the passkey. Try again."
 msgstr "암호키를 추가할 수 없습니다. 다시 시도해 보세요."
 
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't archive the document. Try again."
+msgstr "서류를 보관할 수 없습니다. 다시 시도해 주세요."
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't archive the selected documents. Try again."
+msgstr "선택한 서류를 보관할 수 없습니다. 다시 시도해 주세요."
+
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 msgid "Couldn't attach the file. Try again."
@@ -5941,9 +6025,13 @@ msgstr "이력서를 복사할 수 없습니다. 다시 시도해 보세요."
 msgid "Couldn't copy the transcript. Try again."
 msgstr "대화 기록을 복사할 수 없습니다. 다시 시도해 보세요."
 
+#: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
+#: src/features/resume/stylesheet/toolbar.tsx
+#: src/features/settings/account/backup-codes.tsx
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't copy to the clipboard. Try again."
 msgstr "클립보드에 복사할 수 없습니다. 다시 시도해 보세요."
@@ -6081,6 +6169,10 @@ msgstr "AI 연결을 불러올 수 없습니다. 저장된 연결은 변경되�
 #: src/features/settings/ai/next-steps.tsx
 msgid "Couldn't load applications. Try again."
 msgstr "지원 내역을 불러올 수 없습니다. 다시 시도하세요."
+
+#: src/features/archive/archive-page.tsx
+msgid "Couldn't load Archive"
+msgstr "보관함을 불러올 수 없습니다"
 
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't load connected applications. Refresh the page to try again."
@@ -6585,6 +6677,18 @@ msgstr "2단계 인증을 켤 수 없습니다. 비밀번호를 확인하고 다
 msgid "Couldn't turn the connection on or off. Try again."
 msgstr "연결을 켜거나 끌 수 없습니다. 다시 시도하세요."
 
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive the document. Try again."
+msgstr "서류의 보관을 해제할 수 없습니다. 다시 시도해 주세요."
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive the selected documents. Try again."
+msgstr "선택한 서류의 보관을 해제할 수 없습니다. 다시 시도해 주세요."
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive them. Try again."
+msgstr "보관을 해제할 수 없습니다. 다시 시도해 주세요."
+
 #: src/features/career/coach-chat.tsx
 msgid "Couldn't undo that. Try again."
 msgstr "실행 취소할 수 없습니다. 다시 시도해 보세요."
@@ -6748,11 +6852,15 @@ msgid "Cover letter · kept as sent"
 msgstr "커버레터 · 보낸 그대로 보관"
 
 #. placeholder {0}: i18n.date(item.document.editedAt, { day: "numeric", month: "short" })
+#. placeholder {0}: i18n.date(item.editedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Cover letter · last edited {0}"
 msgstr "커버레터 · 최근 편집 {0}"
 
+#. placeholder {0}: writtenFor(item)
 #. placeholder {0}: writtenFor(item.document)
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Cover letter · written for {0}"
 msgstr "커버레터 · {0}용"
@@ -7351,6 +7459,10 @@ msgstr "설명"
 msgid "Description of role {0}"
 msgstr "{0} 역할 설명"
 
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Deselect new facts"
+msgstr "새 사실 선택 해제"
+
 #: src/features/homepage/design.tsx
 #: src/features/homepage/header.tsx
 #: src/libs/resume/section.tsx
@@ -7500,7 +7612,7 @@ msgstr "{providerName} 계정 연결을 해제하는 중…"
 #: src/features/settings/ai/next-steps.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Dismiss"
-msgstr "해고하다"
+msgstr "닫기"
 
 #: src/features/settings/project-links.ts
 msgid "Docs"
@@ -7815,6 +7927,10 @@ msgstr "드래그하여 {title} 이동"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Drag to reposition and use the slider to zoom before uploading."
 msgstr "업로드하기 전에 드래그하여 위치를 조정하고 슬라이더를 사용하여 확대/축소하세요."
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Drag to resize. Double-click to reset."
+msgstr "드래그하여 크기를 조정합니다. 두 번 클릭하면 초기화됩니다."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
@@ -12120,6 +12236,7 @@ msgstr "더 많은 다운로드 형식"
 
 #. placeholder {0}: item.name
 #. placeholder {0}: provider.label
+#: src/features/archive/archive-page.tsx
 #: src/features/settings/ai/providers.tsx
 #: src/features/trash/trash-page.tsx
 msgid "More for {0}"
@@ -12293,6 +12410,7 @@ msgstr "사이드바로 이동"
 #: src/features/applications/components/application-actions-menu.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/list-view.tsx
+#: src/features/archive/archive-page.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/documents/documents-page.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12483,6 +12601,10 @@ msgstr "좁은"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "narrow margins"
 msgstr "좁은 여백"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Narrower"
+msgstr "좁게"
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "near-black text on white"
@@ -13085,6 +13207,10 @@ msgstr "선택한 서류가 삭제되지 않았습니다. 남은 항목을 보�
 msgid "No selected documents were restored. Refresh to see what remains."
 msgstr "선택한 서류가 복원되지 않았습니다. 남은 항목을 보려면 새로 고치세요."
 
+#: src/features/documents/document-actions.tsx
+msgid "No selected documents were unarchived. Refresh to see what remains."
+msgstr "선택한 서류 중 보관이 해제된 서류가 없습니다. 새로고침하여 남아 있는 서류를 확인하세요."
+
 #: src/features/ats-checker/messages.ts
 msgid "No skills section was found."
 msgstr "기술 섹션을 찾을 수 없습니다."
@@ -13544,9 +13670,17 @@ msgstr "제안할 항목이 없습니다."
 msgid "Nothing to undo: it was already restored or deleted."
 msgstr "실행 취소할 항목이 없습니다. 이미 복원되었거나 삭제되었습니다."
 
+#: src/features/documents/document-actions.tsx
+msgid "Nothing to undo: it was already unarchived or moved."
+msgstr "이미 보관이 해제되었거나 이동되어 실행을 취소할 수 없습니다."
+
 #: src/features/assistant/accept-on-copy.ts
 msgid "Nothing was applied; the edits are still waiting."
 msgstr "적용된 것이 없습니다. 수정 사항은 아직 대기 중입니다."
+
+#: src/features/documents/document-actions.tsx
+msgid "Nothing was archived. Refresh to see what remains."
+msgstr "보관된 서류가 없습니다. 새로고침하여 남아 있는 서류를 확인하세요."
 
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing was heard. Try again, or type your answer."
@@ -15180,6 +15314,10 @@ msgstr "이전 템플릿"
 msgid "Previous version"
 msgstr "이전 버전"
 
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Previously forgotten"
+msgstr "이전에 잊은 사실"
+
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Primary color"
 msgstr "기본 색상"
@@ -15508,6 +15646,11 @@ msgstr "{0} 실행 · 이 면접 준비 완료"
 #: src/features/career/career-page.tsx
 msgid "Ranks follow-ups and deadlines"
 msgstr "후속 연락과 기한의 우선순위를 정합니다"
+
+#. placeholder {0}: item.text
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Re-add this forgotten fact: {0}"
+msgstr "이 잊은 사실 다시 추가: {0}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -16473,6 +16616,10 @@ msgstr "디자인을 기본값으로 초기화"
 msgid "Reset password"
 msgstr "비밀번호 재설정"
 
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Reset width"
+msgstr "너비 초기화"
+
 #. Email preview text. appName: Reactive Resume
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
@@ -16490,6 +16637,10 @@ msgstr "글꼴, 색상, 항목, 여백, 간격을 초기화합니다. 템플릿,
 #: src/features/auth/pages/reset-password.tsx
 msgid "Resetting your password…"
 msgstr "비밀번호를 재설정하는 중입니다…"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Resize panel"
+msgstr "패널 크기 조정"
 
 #: src/features/homepage/footer.tsx
 msgid "Resources"
@@ -16624,6 +16775,8 @@ msgid "Resume · kept as sent"
 msgstr "이력서 · 보낸 그대로 보관"
 
 #. placeholder {0}: i18n.date(item.document.editedAt, { day: "numeric", month: "short" })
+#. placeholder {0}: i18n.date(item.editedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Resume · last edited {0}"
 msgstr "이력서 · 최근 편집 {0}"
@@ -17835,6 +17988,7 @@ msgstr "선택"
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
 #. placeholder {0}: row.role
+#: src/features/archive/archive-page.tsx
 #: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
 #: src/features/trash/trash-page.tsx
@@ -17850,10 +18004,6 @@ msgstr "{1}에서 {0}를 선택하세요."
 #: src/components/typography/combobox.tsx
 msgid "Select a font…"
 msgstr "글꼴 선택…"
-
-#: src/features/career/knowledge/resume-facts.tsx
-msgid "Select all"
-msgstr "모두 선택"
 
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
@@ -17872,8 +18022,8 @@ msgid "Select an AI provider"
 msgstr "AI 제공업체를 선택하세요"
 
 #: src/features/career/knowledge/resume-facts.tsx
-msgid "Select none"
-msgstr "선택 해제"
+msgid "Select new facts"
+msgstr "새 사실 선택"
 
 #: src/features/documents/documents-page.tsx
 msgid "Select this page"
@@ -17886,6 +18036,10 @@ msgstr "선택…"
 #: src/features/documents/documents-page.tsx
 msgid "Selected documents"
 msgstr "선택한 서류"
+
+#: src/features/archive/archive-page.tsx
+msgid "Selected in Archive"
+msgstr "보관함에서 선택됨"
 
 #: src/features/trash/trash-page.tsx
 msgid "Selected in Trash"
@@ -20041,6 +20195,11 @@ msgstr "고용주가 이후 내용을 변경했을 수 있습니다."
 msgid "The end date is before the start date. Check both dates."
 msgstr "종료일이 시작일보다 이릅니다. 두 날짜를 모두 확인하세요."
 
+#. placeholder {0}: groupName(line.above, multiPage, twoColumns)
+#: src/features/resume/editor/write/outline.tsx
+msgid "the end of {0}"
+msgstr "{0}의 끝"
+
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "The exported PDF"
 msgstr "수출된 PDF"
@@ -20124,6 +20283,10 @@ msgstr "연결된 커버레터"
 #: src/features/career/workspace/messages.tsx
 msgid "the linked resume"
 msgstr "연결된 이력서"
+
+#: src/features/resume/editor/write/outline.tsx
+msgid "the main column"
+msgstr "기본 열"
 
 #: src/features/career/workspace/saved.tsx
 msgid "the message"
@@ -20373,6 +20536,11 @@ msgstr "서비스가 API 키를 거부했습니다. 키를 확인하고 다시 �
 #: src/features/settings/ai/web-access.tsx
 msgid "The service's quota is used up. Check your plan with the service, or try again later."
 msgstr "서비스 사용량 한도를 모두 소진했습니다. 서비스 요금제를 확인하거나 나중에 다시 시도해 보세요."
+
+#. placeholder {0}: groupName(line.below, multiPage, twoColumns)
+#: src/features/resume/editor/write/outline.tsx
+msgid "the start of {0}"
+msgstr "{0}의 시작"
 
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
@@ -21269,6 +21437,7 @@ msgid "Try a sample"
 msgstr "샘플을 사용해 보세요"
 
 #: src/features/applications/components/application-detail-sheet.tsx
+#: src/features/archive/archive-page.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
 #: src/features/career/load-state.tsx
@@ -21543,6 +21712,20 @@ msgstr "타이포그래피"
 #: src/libs/locale.ts
 msgid "Ukrainian"
 msgstr "우크라이나어"
+
+#: src/features/archive/archive-page.tsx
+msgid "Unarchive"
+msgstr "보관 해제"
+
+#. placeholder {0}: i18n.number(moved.count)
+#: src/features/documents/document-actions.tsx
+msgid "Unarchived {unarchived} of {0}."
+msgstr "{0}개 중 {unarchived}개의 보관을 해제했습니다."
+
+#. placeholder {0}: i18n.number(documents.length)
+#: src/features/documents/document-actions.tsx
+msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
+msgstr "{0}개 중 {unarchived}개의 보관을 해제했습니다. 새로고침한 뒤 보관함에 남은 서류로 다시 시도하세요."
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"
@@ -22871,6 +23054,10 @@ msgstr "넓은"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "wide margins"
 msgstr "넓은 여백"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Wider"
+msgstr "넓게"
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Width"

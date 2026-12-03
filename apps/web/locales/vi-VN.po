@@ -45,6 +45,11 @@ msgstr ", cùng {0}"
 msgid "“{0}”"
 msgstr "“{0}”"
 
+#. placeholder {0}: isolate(document.name)
+#: src/features/documents/document-actions.tsx
+msgid "“{0}” archived"
+msgstr "Đã lưu trữ “{0}”"
+
 #. placeholder {0}: link.resumeName
 #. placeholder {1}: date(link.createdAt)
 #. placeholder {2}: statusLabel(link.status)
@@ -82,6 +87,11 @@ msgstr "“{0}” sẽ không còn là sơ yếu lý lịch chính của bạn."
 #: src/features/documents/document-actions.tsx
 msgid "“{0}” unlocked"
 msgstr "Đã mở khóa “{0}”"
+
+#. placeholder {0}: isolate(document.name)
+#: src/features/documents/document-actions.tsx
+msgid "“{0}” was already archived"
+msgstr "“{0}” đã có trong Kho lưu trữ"
 
 #: src/features/resume/editor/check/page-layer.tsx
 msgid "“{highlightTerm}”"
@@ -201,6 +211,11 @@ msgstr "{0, plural, other {Đã cập nhật # hồ sơ ứng tuyển}}"
 msgid "{0, plural, one {# application} other {# applications}}"
 msgstr "{0, plural, other {# hồ sơ ứng tuyển}}"
 
+#. placeholder {0}: moved.count
+#: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# archived} other {# archived}}"
+msgstr "{0, plural, other {Đã lưu trữ # tài liệu}}"
+
 #. placeholder {0}: output.skipped.length
 #: src/features/assistant/conversation.tsx
 msgid "{0, plural, one {# change couldn't be prepared. Save your latest changes and ask again, or open Write to edit it directly.} other {# changes couldn't be prepared. Save your latest changes and ask again, or open Write to edit them directly.}}"
@@ -240,6 +255,11 @@ msgstr "{0, plural, one {# ngày} other {# ngày}}"
 #: src/features/documents/document-actions.tsx
 msgid "{0, plural, one {# document deleted forever} other {# documents deleted forever}}"
 msgstr "{0, plural, other {Đã xóa vĩnh viễn # tài liệu}}"
+
+#. placeholder {0}: back.count
+#: src/features/documents/document-actions.tsx
+msgid "{0, plural, one {# document unarchived} other {# documents unarchived}}"
+msgstr "{0, plural, other {Đã bỏ lưu trữ # tài liệu}}"
 
 #. placeholder {0}: totals.documents
 #: src/features/trash/trash-page.tsx
@@ -501,8 +521,8 @@ msgstr "{0, plural, one {Đối với ngày #} other {Trong những ngày #}}"
 
 #. placeholder {0}: drafts.length
 #: src/features/career/knowledge/resume-facts.tsx
-msgid "{0, plural, one {Found # fact you don't have yet} other {Found # facts you don't have yet}}"
-msgstr "{0, plural, other {Tìm thấy # dữ kiện bạn chưa có}}"
+msgid "{0, plural, one {Found # resume excerpt} other {Found # resume excerpts}}"
+msgstr "{0, plural, other {Đã tìm thấy # đoạn trích từ CV}}"
 
 #. placeholder {0}: parsed.requirements.length
 #: src/features/applications/components/add-application-dialog.tsx
@@ -1113,6 +1133,14 @@ msgstr "{answerCount, plural, other {# câu trả lời đã viết}}"
 #: src/features/career/workspace/apply.tsx
 msgid "{answerCount} of {0} written"
 msgstr "Đã viết {answerCount}/{0}"
+
+#: src/features/documents/documents-page.tsx
+msgid "{archiveCount, plural, one {# document} other {# documents}}"
+msgstr "{archiveCount, plural, other {# tài liệu}}"
+
+#: src/features/documents/documents-page.tsx
+msgid "{archiveCount, plural, one {Archive has # document.} other {Archive has # documents.}}"
+msgstr "{archiveCount, plural, other {Kho lưu trữ có # tài liệu.}}"
 
 #: src/features/resume/editor/design/fit.ts
 msgid "{authored, plural, =1 {Couldn't fit on one page, even at 9 pt, so the design is back as it was. Add a page or shorten entries.} other {Couldn't fit on # pages, even at 9 pt, so the design is back as it was. Add a page or shorten entries.}}"
@@ -1758,6 +1786,10 @@ msgstr "{sections, plural, one {Phần #} other {Phần #}}"
 msgid "{sent} sent {0}"
 msgstr "{sent} đã gửi {0}"
 
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "{share} of the screen"
+msgstr "{share} màn hình"
+
 #. placeholder {0}: current.name
 #: src/features/resume/share/share-panel.tsx
 msgid "{shortLink} opens “{0}”"
@@ -1844,6 +1876,10 @@ msgstr "{title} đang bật"
 #: src/features/career/today.tsx
 msgid "{title} is on · next {0}"
 msgstr "{title} đang bật · lần tới {0}"
+
+#: src/features/resume/editor/write/outline.tsx
+msgid "{title} moved to {place}"
+msgstr "Đã chuyển {title} đến {place}"
 
 #. placeholder {0}: i18n.number(rows.length)
 #: src/features/resume/editor/write/outline.tsx
@@ -3642,9 +3678,48 @@ msgstr "Các ứng dụng bạn cho phép bằng cách đăng nhập. Ngắt k�
 msgid "Arabic"
 msgstr "Tiếng Ả Rập"
 
+#: src/features/archive/archive-page.tsx
+#: src/features/command-palette/pages/navigation.tsx
+#: src/features/documents/document-actions.tsx
+#: src/features/documents/documents-page.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/archive.tsx
+msgid "Archive"
+msgstr "Lưu trữ"
+
+#: src/features/archive/archive-page.tsx
+msgid "Archive a resume or cover letter to put it away without deleting it. It stays here until you unarchive it."
+msgstr "Lưu trữ sơ yếu lý lịch hoặc thư xin việc để cất đi mà không cần xóa. Tài liệu sẽ ở đây cho đến khi bạn bỏ lưu trữ."
+
+#: src/features/archive/archive-page.tsx
+msgid "Archive is empty"
+msgstr "Kho lưu trữ trống"
+
+#: src/features/command-palette/pages/navigation.tsx
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Archived (closes it)"
 msgstr "Đã lưu trữ (đóng nó lại)"
+
+#. placeholder {0}: i18n.date(item.archivedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
+msgid "Archived {0}"
+msgstr "Đã lưu trữ vào {0}"
+
+#. placeholder {0}: i18n.number(documents.length)
+#: src/features/documents/document-actions.tsx
+msgid "Archived {archived} of {0}."
+msgstr "Đã lưu trữ {archived} trong tổng số {0} tài liệu."
+
+#: src/features/archive/archive-page.tsx
+msgid "Archived documents are hidden and not shared. They stay here until you unarchive them."
+msgstr "Tài liệu đã lưu trữ sẽ được ẩn và ngừng chia sẻ. Chúng sẽ ở đây cho đến khi bạn bỏ lưu trữ."
+
+#: src/features/archive/archive-page.tsx
+msgid "Archived today"
+msgstr "Đã lưu trữ hôm nay"
 
 #: src/features/resume/editor/write/entries.tsx
 msgid "Area of study"
@@ -4782,6 +4857,7 @@ msgstr "Kiểm tra những gì đã đọc. Không có gì được tạo cho đ
 msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
 msgstr "Kiểm tra xem phần mềm có thể đọc được sơ yếu lý lịch PDF của bạn hay không. Chạy hoàn toàn trong trình duyệt của bạn nên tệp của bạn không bao giờ được tải lên."
 
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Check your connection and try again."
 msgstr "Hãy kiểm tra kết nối của bạn và thử lại."
@@ -5854,6 +5930,14 @@ msgstr "Không thể thêm hồ sơ ứng tuyển. Hãy thử lại."
 msgid "Couldn't add the passkey. Try again."
 msgstr "Không thể thêm mật mã. Hãy thử lại."
 
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't archive the document. Try again."
+msgstr "Không thể lưu trữ tài liệu. Hãy thử lại."
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't archive the selected documents. Try again."
+msgstr "Không thể lưu trữ các tài liệu đã chọn. Hãy thử lại."
+
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 msgid "Couldn't attach the file. Try again."
@@ -5941,9 +6025,13 @@ msgstr "Không thể sao chép sơ yếu lý lịch. Hãy thử lại."
 msgid "Couldn't copy the transcript. Try again."
 msgstr "Không thể sao chép bản chép lời. Hãy thử lại."
 
+#: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/career/workspace/apply.tsx
 #: src/features/resume/share/copy-link-button.tsx
 #: src/features/resume/share/copy-text.tsx
+#: src/features/resume/stylesheet/toolbar.tsx
+#: src/features/settings/account/backup-codes.tsx
 #: src/features/settings/ai/api-keys.tsx
 msgid "Couldn't copy to the clipboard. Try again."
 msgstr "Không thể sao chép vào bộ nhớ tạm. Hãy thử lại."
@@ -6081,6 +6169,10 @@ msgstr "Không thể tải kết nối AI. Các kết nối đã lưu của bạ
 #: src/features/settings/ai/next-steps.tsx
 msgid "Couldn't load applications. Try again."
 msgstr "Không thể tải hồ sơ ứng tuyển. Hãy thử lại."
+
+#: src/features/archive/archive-page.tsx
+msgid "Couldn't load Archive"
+msgstr "Không tải được Kho lưu trữ"
 
 #: src/features/settings/ai/connected-apps.tsx
 msgid "Couldn't load connected applications. Refresh the page to try again."
@@ -6585,6 +6677,18 @@ msgstr "Không thể bật xác minh hai bước. Hãy kiểm tra mật khẩu v
 msgid "Couldn't turn the connection on or off. Try again."
 msgstr "Không thể bật hoặc tắt kết nối. Hãy thử lại."
 
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive the document. Try again."
+msgstr "Không thể bỏ lưu trữ tài liệu. Hãy thử lại."
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive the selected documents. Try again."
+msgstr "Không thể bỏ lưu trữ các tài liệu đã chọn. Hãy thử lại."
+
+#: src/features/documents/document-actions.tsx
+msgid "Couldn't unarchive them. Try again."
+msgstr "Không thể bỏ lưu trữ các tài liệu này. Hãy thử lại."
+
 #: src/features/career/coach-chat.tsx
 msgid "Couldn't undo that. Try again."
 msgstr "Không thể hoàn tác. Hãy thử lại."
@@ -6748,11 +6852,15 @@ msgid "Cover letter · kept as sent"
 msgstr "Thư xin việc · giữ như khi gửi"
 
 #. placeholder {0}: i18n.date(item.document.editedAt, { day: "numeric", month: "short" })
+#. placeholder {0}: i18n.date(item.editedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Cover letter · last edited {0}"
 msgstr "Thư xin việc · sửa lần cuối {0}"
 
+#. placeholder {0}: writtenFor(item)
 #. placeholder {0}: writtenFor(item.document)
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Cover letter · written for {0}"
 msgstr "Thư xin việc · viết cho {0}"
@@ -7351,6 +7459,10 @@ msgstr "Mô tả"
 msgid "Description of role {0}"
 msgstr "Mô tả vai trò {0}"
 
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Deselect new facts"
+msgstr "Bỏ chọn các dữ kiện mới"
+
 #: src/features/homepage/design.tsx
 #: src/features/homepage/header.tsx
 #: src/libs/resume/section.tsx
@@ -7815,6 +7927,10 @@ msgstr "Kéo để di chuyển {title}"
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Drag to reposition and use the slider to zoom before uploading."
 msgstr "Kéo chuột để định vị lại và sử dụng thanh trượt để phóng to trước khi tải lên."
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Drag to resize. Double-click to reset."
+msgstr "Kéo để đổi kích thước. Nhấp đúp để đặt lại."
 
 #: src/features/documents/import/import-page.tsx
 msgid "Drop a file here"
@@ -12120,6 +12236,7 @@ msgstr "Nhiều định dạng tải xuống hơn"
 
 #. placeholder {0}: item.name
 #. placeholder {0}: provider.label
+#: src/features/archive/archive-page.tsx
 #: src/features/settings/ai/providers.tsx
 #: src/features/trash/trash-page.tsx
 msgid "More for {0}"
@@ -12293,6 +12410,7 @@ msgstr "Chuyển sang thanh bên"
 #: src/features/applications/components/application-actions-menu.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 #: src/features/applications/components/list-view.tsx
+#: src/features/archive/archive-page.tsx
 #: src/features/documents/document-actions.tsx
 #: src/features/documents/documents-page.tsx
 #: src/routes/builder/$resumeId/-components/document-menu.tsx
@@ -12483,6 +12601,10 @@ msgstr "Chật hẹp"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "narrow margins"
 msgstr "lề hẹp"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Narrower"
+msgstr "Hẹp hơn"
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "near-black text on white"
@@ -13085,6 +13207,10 @@ msgstr "Không có tài liệu đã chọn nào bị xóa. Hãy làm mới để
 msgid "No selected documents were restored. Refresh to see what remains."
 msgstr "Không có tài liệu đã chọn nào được khôi phục. Hãy làm mới để xem những gì còn lại."
 
+#: src/features/documents/document-actions.tsx
+msgid "No selected documents were unarchived. Refresh to see what remains."
+msgstr "Chưa bỏ lưu trữ tài liệu nào trong số các tài liệu đã chọn. Hãy tải lại để xem tài liệu nào còn lại."
+
 #: src/features/ats-checker/messages.ts
 msgid "No skills section was found."
 msgstr "Không tìm thấy mục Kỹ năng."
@@ -13544,9 +13670,17 @@ msgstr "Không có gợi ý nào."
 msgid "Nothing to undo: it was already restored or deleted."
 msgstr "Không có gì để hoàn tác: nó đã được khôi phục hoặc xóa."
 
+#: src/features/documents/document-actions.tsx
+msgid "Nothing to undo: it was already unarchived or moved."
+msgstr "Không thể hoàn tác vì tài liệu đã được bỏ lưu trữ hoặc chuyển đi."
+
 #: src/features/assistant/accept-on-copy.ts
 msgid "Nothing was applied; the edits are still waiting."
 msgstr "Không có gì được áp dụng; các chỉnh sửa vẫn đang chờ."
+
+#: src/features/documents/document-actions.tsx
+msgid "Nothing was archived. Refresh to see what remains."
+msgstr "Chưa lưu trữ tài liệu nào. Hãy tải lại để xem tài liệu nào còn lại."
 
 #: src/features/career/workspace/practise.tsx
 msgid "Nothing was heard. Try again, or type your answer."
@@ -15180,6 +15314,10 @@ msgstr "Mẫu trước"
 msgid "Previous version"
 msgstr "Phiên bản trước"
 
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Previously forgotten"
+msgstr "Đã bị quên trước đó"
+
 #: src/routes/builder/$resumeId/-sidebar/right/sections/design.tsx
 msgid "Primary color"
 msgstr "Màu chủ đạo"
@@ -15508,6 +15646,11 @@ msgstr "Đã chạy {0} · hoàn tất cho buổi phỏng vấn này"
 #: src/features/career/career-page.tsx
 msgid "Ranks follow-ups and deadlines"
 msgstr "Xếp hạng việc liên hệ lại và hạn chót"
+
+#. placeholder {0}: item.text
+#: src/features/career/knowledge/resume-facts.tsx
+msgid "Re-add this forgotten fact: {0}"
+msgstr "Thêm lại dữ kiện đã quên này: {0}"
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -16473,6 +16616,10 @@ msgstr "Đặt lại thiết kế về mặc định"
 msgid "Reset password"
 msgstr "Đặt lại mật khẩu"
 
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Reset width"
+msgstr "Đặt lại chiều rộng"
+
 #. Email preview text. appName: Reactive Resume
 #: src/features/auth/email-text.ts
 msgid "Reset your {appName} password"
@@ -16490,6 +16637,10 @@ msgstr "Đặt lại phông chữ, màu sắc, mục nhập, lề và khoảng c
 #: src/features/auth/pages/reset-password.tsx
 msgid "Resetting your password…"
 msgstr "Đang đặt lại mật khẩu…"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Resize panel"
+msgstr "Đổi kích thước bảng điều khiển"
 
 #: src/features/homepage/footer.tsx
 msgid "Resources"
@@ -16624,6 +16775,8 @@ msgid "Resume · kept as sent"
 msgstr "Sơ yếu lý lịch · giữ như khi gửi"
 
 #. placeholder {0}: i18n.date(item.document.editedAt, { day: "numeric", month: "short" })
+#. placeholder {0}: i18n.date(item.editedAt, { day: "numeric", month: "short" })
+#: src/features/archive/archive-page.tsx
 #: src/features/trash/trash-page.tsx
 msgid "Resume · last edited {0}"
 msgstr "Sơ yếu lý lịch · sửa lần cuối {0}"
@@ -17835,6 +17988,7 @@ msgstr "Lựa chọn"
 #. placeholder {0}: document.name
 #. placeholder {0}: item.name
 #. placeholder {0}: row.role
+#: src/features/archive/archive-page.tsx
 #: src/features/career/today.tsx
 #: src/features/documents/document-card.tsx
 #: src/features/trash/trash-page.tsx
@@ -17850,10 +18004,6 @@ msgstr "Chọn {0} tại {1}"
 #: src/components/typography/combobox.tsx
 msgid "Select a font…"
 msgstr "Chọn phông chữ…"
-
-#: src/features/career/knowledge/resume-facts.tsx
-msgid "Select all"
-msgstr "Chọn tất cả"
 
 #: src/components/calm/selection-bar.tsx
 msgid "Select all {total}"
@@ -17872,8 +18022,8 @@ msgid "Select an AI provider"
 msgstr "Chọn nhà cung cấp AI"
 
 #: src/features/career/knowledge/resume-facts.tsx
-msgid "Select none"
-msgstr "Bỏ chọn tất cả"
+msgid "Select new facts"
+msgstr "Chọn các dữ kiện mới"
 
 #: src/features/documents/documents-page.tsx
 msgid "Select this page"
@@ -17886,6 +18036,10 @@ msgstr "Chọn…"
 #: src/features/documents/documents-page.tsx
 msgid "Selected documents"
 msgstr "Tài liệu đã chọn"
+
+#: src/features/archive/archive-page.tsx
+msgid "Selected in Archive"
+msgstr "Đã chọn trong Kho lưu trữ"
 
 #: src/features/trash/trash-page.tsx
 msgid "Selected in Trash"
@@ -20041,6 +20195,11 @@ msgstr "Nhà tuyển dụng có thể đã thay đổi tin kể từ đó."
 msgid "The end date is before the start date. Check both dates."
 msgstr "Ngày kết thúc trước ngày bắt đầu. Hãy kiểm tra cả hai ngày."
 
+#. placeholder {0}: groupName(line.above, multiPage, twoColumns)
+#: src/features/resume/editor/write/outline.tsx
+msgid "the end of {0}"
+msgstr "cuối {0}"
+
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "The exported PDF"
 msgstr "PDF đã xuất"
@@ -20124,6 +20283,10 @@ msgstr "thư xin việc được liên kết"
 #: src/features/career/workspace/messages.tsx
 msgid "the linked resume"
 msgstr "sơ yếu lý lịch được liên kết"
+
+#: src/features/resume/editor/write/outline.tsx
+msgid "the main column"
+msgstr "cột chính"
 
 #: src/features/career/workspace/saved.tsx
 msgid "the message"
@@ -20373,6 +20536,11 @@ msgstr "Dịch vụ đã từ chối khóa API. Hãy kiểm tra khóa và lưu l
 #: src/features/settings/ai/web-access.tsx
 msgid "The service's quota is used up. Check your plan with the service, or try again later."
 msgstr "Hạn mức của dịch vụ đã dùng hết. Hãy kiểm tra gói dịch vụ của bạn, hoặc thử lại sau."
+
+#. placeholder {0}: groupName(line.below, multiPage, twoColumns)
+#: src/features/resume/editor/write/outline.tsx
+msgid "the start of {0}"
+msgstr "đầu {0}"
 
 #: src/features/applications/components/manage-lanes-sheet.tsx
 msgid "The steps your applications move through. Each one counts as a standard step, so reminders and Insights keep working."
@@ -21269,6 +21437,7 @@ msgid "Try a sample"
 msgstr "Hãy thử một mẫu"
 
 #: src/features/applications/components/application-detail-sheet.tsx
+#: src/features/archive/archive-page.tsx
 #: src/features/career/coach-chat.tsx
 #: src/features/career/knowledge/resume-facts.tsx
 #: src/features/career/load-state.tsx
@@ -21543,6 +21712,20 @@ msgstr "Kiểu chữ"
 #: src/libs/locale.ts
 msgid "Ukrainian"
 msgstr "Ukraina"
+
+#: src/features/archive/archive-page.tsx
+msgid "Unarchive"
+msgstr "Bỏ lưu trữ"
+
+#. placeholder {0}: i18n.number(moved.count)
+#: src/features/documents/document-actions.tsx
+msgid "Unarchived {unarchived} of {0}."
+msgstr "Đã bỏ lưu trữ {unarchived} trong tổng số {0} tài liệu."
+
+#. placeholder {0}: i18n.number(documents.length)
+#: src/features/documents/document-actions.tsx
+msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
+msgstr "Đã bỏ lưu trữ {unarchived} trong tổng số {0} tài liệu. Hãy tải lại và thử lại với các tài liệu còn trong Kho lưu trữ."
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"
@@ -22871,6 +23054,10 @@ msgstr "Rộng"
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "wide margins"
 msgstr "lề rộng"
+
+#: src/features/resume/editor/chrome/shell.tsx
+msgid "Wider"
+msgstr "Rộng hơn"
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Width"

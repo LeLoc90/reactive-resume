@@ -26,6 +26,13 @@ msgstr "· የ{0} ሰዓት"
 
 #. placeholder {0}: document.name
 #: src/features/documents/shared.tsx
+msgid "“{0}” archived"
+msgstr "“{0}” በማህደር ተቀምጧል"
+
+#. placeholder {0}: document.name
+#. placeholder {0}: item.name
+#: src/features/documents/archive.tsx
+#: src/features/documents/shared.tsx
 msgid "“{0}” moved to Trash"
 msgstr "\"{0}\" ወደ መጣያ ተወስዷል"
 
@@ -33,6 +40,11 @@ msgstr "\"{0}\" ወደ መጣያ ተወስዷል"
 #: src/features/builder/share/web-page-screen.tsx
 msgid "“{0}” stops being your primary resume."
 msgstr "“{0}” ከእንግዲህ ዋናው የስራ ልምድ ማስረጃዎ አይሆንም።"
+
+#. placeholder {0}: document.name
+#: src/features/documents/shared.tsx
+msgid "“{0}” was already archived"
+msgstr "“{0}” አስቀድሞ በማህደር ተቀምጧል"
 
 #: src/features/builder/check/issues.ts
 msgid "“{title}” isn't a heading systems look for"
@@ -417,6 +429,10 @@ msgstr "{host}፣ በአገልጋይዎ ቁልፍ"
 msgid "{kind} · {days} days left"
 msgstr "{kind} · {days} ቀናት ቀርተዋል"
 
+#: src/features/documents/archive.tsx
+msgid "{kind} · archived {date}"
+msgstr "{kind} · በማህደር የተቀመጠበት፦ {date}"
+
 #: src/features/applications/InterviewSheet.tsx
 msgid "{length} min"
 msgstr "{length} ደቂቃ"
@@ -750,10 +766,6 @@ msgstr "ውጤት ያክሉ"
 msgid "Add a result"
 msgstr "ውጤት ጨምር"
 
-#: src/features/career/facts.tsx
-msgid "Add a resume first."
-msgstr "መጀመሪያ የስራ ልምድ ማስረጃ ያክሉ።"
-
 #: src/features/public/ats-messages.ts
 msgid "Add a section headed \"Education\". Many systems have a required education field."
 msgstr "\"Education\" የሚል ራስጌ ያለው ክፍል ይጨምሩ። ብዙ ስርዓቶች የግድ የትምህርት መስክ አላቸው።"
@@ -944,10 +956,6 @@ msgstr "{0} በ {1} ታክሏል።"
 #: src/features/career/model.ts
 msgid "Added by you"
 msgstr "በእርስዎ የታከለ"
-
-#: src/features/career/facts.tsx
-msgid "Added facts from your resume. Edit or forget any of them."
-msgstr "ከስራ ልምድ ማስረጃዎ መረጃዎች ታክለዋል። ማንኛውንም ያርትዑ ወይም ያስወግዱ።"
 
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
@@ -1167,6 +1175,26 @@ msgstr "ማመልከት"
 #: src/features/settings/AccessScreens.tsx
 msgid "Apps using it stop working at once. This can't be undone; make a new key if you need one."
 msgstr "ይህን የሚጠቀሙ መተግበሪያዎች ወዲያውኑ መሥራት ያቆማሉ። ይህ ሊቀለበስ አይችልም፤ ካስፈለገዎ አዲስ ቁልፍ ይፍጠሩ።"
+
+#: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
+#: src/features/documents/library.tsx
+#: src/features/documents/search.tsx
+msgid "Archive"
+msgstr "ማህደር"
+
+#. placeholder {0}: archived.data.length
+#: src/features/documents/library.tsx
+msgid "Archive · {0}"
+msgstr "ማህደር · {0}"
+
+#: src/features/documents/archive.tsx
+msgid "Archive a resume or cover letter to put it away without deleting it. It stays here until you unarchive it."
+msgstr "የሥራ ልምድ ማስረጃ ወይም የሽፋን ደብዳቤ ሳይሰርዙ ወደ ጎን ለማስቀመጥ ወደ ማህደር ያስገቡ። ከማህደር እስኪያወጡት ድረስ እዚህ ይቆያል።"
+
+#: src/features/documents/archive.tsx
+msgid "Archived documents are hidden and not shared. They stay here until you unarchive them."
+msgstr "ማህደር ውስጥ ያሉ ሰነዶች ይደበቃሉ፣ መጋራታቸውም ይቋረጣል። ከማህደር እስኪያወጧቸው ድረስ እዚህ ይቆያሉ።"
 
 #: src/features/builder/shared/model.ts
 msgid "Area of study"
@@ -1472,6 +1500,7 @@ msgstr "{host} ሊገናኝ አልቻለም"
 #: src/features/career/coach.tsx
 #: src/features/career/stories.tsx
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
@@ -1679,6 +1708,10 @@ msgstr "ሌላ ፋይል ይምረጡ"
 #: src/features/public/ats.tsx
 msgid "Choose another PDF"
 msgstr "ሌላ PDF ይምረጡ"
+
+#: src/features/career/resume-facts.tsx
+msgid "Choose another resume"
+msgstr "ሌላ የሕይወት ታሪክ ይምረጡ"
 
 #: src/data/workspace.ts
 msgid "Choose audio up to 2 MB."
@@ -2016,6 +2049,10 @@ msgstr "የ{0} ሥራ ሂደት የት እንደደረሰ ማሳወቅ ይችላ
 msgid "Couldn't add it to your calendar. Try again from the interview."
 msgstr "ወደ ቀን መቁጠሪያዎ መጨመር አልተቻለም። ከቃለ መጠይቁ እንደገና ይሞክሩ።"
 
+#: src/features/documents/shared.tsx
+msgid "Couldn't archive the document. Try again."
+msgstr "ሰነዱን በማህደር ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
+
 #: src/features/applications/detail-sheets.tsx
 msgid "Couldn't attach the posting PDF. Try again."
 msgstr "የሥራ ማስታወቂያውን PDF ማያያዝ አልተቻለም። እንደገና ይሞክሩ።"
@@ -2110,9 +2147,17 @@ msgstr "ፋይሉን ማስገባት አልተቻለም። CSV መሆኑን ያ�
 msgid "Couldn't import the file. Your file is kept. Try again."
 msgstr "ፋይሉ ሊገባ አልቻለም። ፋይልዎ ተጠብቋል። እንደገና ይሞክሩ።"
 
+#: src/features/documents/archive.tsx
+msgid "Couldn't load Archive. Try again."
+msgstr "ማህደሩን መጫን አልተቻለም። እንደገና ይሞክሩ።"
+
 #: src/features/settings/AccessScreens.tsx
 msgid "Couldn't load connected applications. Try again."
 msgstr "የተገናኙ መተግበሪያዎችን መጫን አልተቻለም። እንደገና ይሞክሩ።"
+
+#: src/features/career/resume-facts.tsx
+msgid "Couldn't load or save resume facts. Try again."
+msgstr "የሕይወት ታሪክ እውነታዎችን መጫን ወይም ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።"
 
 #: src/features/documents/actions.tsx
 msgid "Couldn't load the document. Try again."
@@ -2178,6 +2223,10 @@ msgstr "ወደ መጣያ ሊዛወር አልቻለም። እንደገና ይሞ�
 msgid "Couldn't move the document to Trash. Try again."
 msgstr "ሰነዱን ወደ መጣያ ማዛወር አልተቻለም። እንደገና ይሞክሩ።"
 
+#: src/features/documents/archive.tsx
+msgid "Couldn't move the document to Trash. Unlock it first if it's locked."
+msgstr "ሰነዱን ወደ መጣያ ማዛወር አልተቻለም። የተቆለፈ ከሆነ መጀመሪያ ቁልፉን ይክፈቱ።"
+
 #: src/features/public/ats.tsx
 msgid "Couldn't open that file. Try again."
 msgstr "ያ ፋይል ሊከፈት አልቻለም። እንደገና ይሞክሩ።"
@@ -2212,10 +2261,6 @@ msgstr "ፋይሉ ሊነበብ አልቻለም። ፋይልዎ ተጠብቋል�
 msgid "Couldn't read this posting. Paste the posting text instead, or fill in the details."
 msgstr "ይህን የሥራ ማስታወቂያ ማንበብ አልተቻለም። በምትኩ ጽሑፉን ይለጥፉ ወይም ዝርዝሮቹን ይሙሉ።"
 
-#: src/features/career/facts.tsx
-msgid "Couldn't read your resume. Try again."
-msgstr "የስራ ልምድ ማስረጃዎን ማንበብ አልተቻለም። እንደገና ይሞክሩ።"
-
 #: src/features/applications/StageSheet.tsx
 msgid "Couldn't record submission. Try again."
 msgstr "ማስገባትን መመዝገብ አልተቻለም። እንደገና ይሞክሩ።"
@@ -2240,6 +2285,7 @@ msgstr "ሊመለስ አልቻለም። እንደገና ለመሞከር መጣ�
 msgid "Couldn't restore the document. Try again in Trash."
 msgstr "ሰነዱ ሊመለስ አልቻለም። በመጣያ እንደገና ይሞክሩ።"
 
+#: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 msgid "Couldn't restore the document. Try again."
 msgstr "ሰነዱን ወደነበረበት መመለስ አልተቻለም። እንደገና ይሞክሩ።"
@@ -2351,6 +2397,11 @@ msgstr "ቅጂው ወደ ጽሑፍ ሊቀየር አልቻለም። በዚህ መ
 msgid "Couldn't turn off the link. Try again."
 msgstr "አገናኙን ማጥፋት አልተቻለም። እንደገና ይሞክሩ።"
 
+#: src/features/documents/archive.tsx
+#: src/features/documents/shared.tsx
+msgid "Couldn't unarchive the document. Try again."
+msgstr "ሰነዱን ከማህደር ማውጣት አልተቻለም። እንደገና ይሞክሩ።"
+
 #: src/features/builder/share/password-screen.tsx
 #: src/features/builder/share/share-screen.tsx
 #: src/features/builder/share/web-page-screen.tsx
@@ -2377,6 +2428,7 @@ msgstr "የመጠባበቂያ ኮድዎን ማረጋገጥ አልተቻለም።
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
@@ -2403,6 +2455,10 @@ msgstr "መለያ ይፍጠሩ"
 #: src/features/settings/AccessScreens.tsx
 msgid "Create and change documents, applications and your profile."
 msgstr "ሰነዶችን፣ ማመልከቻዎችን እና መገለጫዎን ይፍጠሩ እና ይቀይሩ።"
+
+#: src/features/career/resume-facts.tsx
+msgid "Create or import a resume in Documents first."
+msgstr "መጀመሪያ በሰነዶች ውስጥ የሕይወት ታሪክ ይፍጠሩ ወይም ያስገቡ።"
 
 #: src/features/documents/import.tsx
 msgid "Create resume"
@@ -2678,6 +2734,7 @@ msgid "Discovery uses the web-search connection configured by your server admini
 msgstr "የሥራ ፍለጋ በአገልጋይ አስተዳዳሪዎ የተዋቀረውን የድር ፍለጋ ግንኙነት ይጠቀማል።"
 
 #: src/features/applications/DetailScreen.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/trash.tsx
 msgid "Dismiss"
@@ -3099,6 +3156,7 @@ msgid "Exporting…"
 msgstr "በማውጣት ላይ…"
 
 #: src/features/career/facts.tsx
+#: src/features/career/resume-facts.tsx
 msgid "Fact"
 msgstr "እውነታ"
 
@@ -3330,6 +3388,10 @@ msgstr "ነፃ-ፎርም"
 msgid "From “{0} · {1}” and {2} Knowledge facts · {checkedLine}"
 msgstr "ከ“{0} · {1}” እና {2} የእውቀት እውነታዎች · {checkedLine}"
 
+#: src/features/career/resume-facts.tsx
+msgid "from “{quote}”"
+msgstr "ከ“{quote}”"
+
 #. placeholder {0}: new Intl.NumberFormat(i18n.locale, { style: "currency", currency: salary.currency, maximumFractionDigits: 0 }).format(salary.amount)
 #: src/features/settings/ProfileScreen.tsx
 msgid "From {0}"
@@ -3490,6 +3552,10 @@ msgstr "ክፍሉን ደብቅ"
 #: src/features/builder/check/issues.ts
 msgid "Hide the photo"
 msgstr "ፎቶውን ደብቅ"
+
+#: src/features/documents/actions.tsx
+msgid "Hides it and stops sharing until you unarchive it"
+msgstr "ሰነዱን ከማህደር እስኪያወጡት ድረስ ይደብቀዋል፣ መጋራቱንም ያቆማል"
 
 #: src/render/letter-words.ts
 msgid "Hiring team"
@@ -4129,6 +4195,10 @@ msgstr "ተቆልፏል"
 msgid "Locked. Unlock it from ··· on the resume."
 msgstr "ተቆልፏል። በሙያ ማስታወሻው ··· ውስጥ ይክፈቱት።"
 
+#: src/features/documents/archive.tsx
+msgid "Locked. Unlock it to move it to Trash."
+msgstr "ሰነዱ ተቆልፏል። ወደ መጣያ ለማዛወር ቁልፉን ይክፈቱ።"
+
 #: src/features/system/content.ts
 #: src/features/workspace/MessagesScreen.tsx
 msgid "Log follow-up"
@@ -4417,6 +4487,7 @@ msgstr "ወደ መጣያ ያዛውሩ"
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/applications/DetailScreen.tsx
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 msgid "Move to Trash"
 msgstr "ወደ መጣያ ውሰድ"
@@ -4719,10 +4790,6 @@ msgid "No export yet · Export first"
 msgstr "ገና አልወጣም · መጀመሪያ ያውጡ"
 
 #: src/features/career/facts.tsx
-msgid "No facts found in your resume."
-msgstr "በስራ ልምድ ማስረጃዎ ውስጥ መረጃዎች አልተገኙም።"
-
-#: src/features/career/facts.tsx
 msgid "No facts match. Try another word or type."
 msgstr "የሚዛመዱ መረጃዎች የሉም። ሌላ ቃል ወይም ዓይነት ይሞክሩ።"
 
@@ -4821,6 +4888,10 @@ msgstr "እስካሁን ታሪኮች የሉም"
 #: src/features/workspace/PrepScreen.tsx
 msgid "No story yet · add one"
 msgstr "ገና ታሪክ የለም · አንድ ያክሉ"
+
+#: src/features/career/resume-facts.tsx
+msgid "No supported excerpts found. Add a fact manually or choose another resume."
+msgstr "የሚደገፉ ቅንጭቦች አልተገኙም። እውነታ በእጅ ያክሉ ወይም ሌላ የሕይወት ታሪክ ይምረጡ።"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "No terms stood out in this posting."
@@ -5559,6 +5630,10 @@ msgstr "ያለፈው ገጽ"
 msgid "Previous week"
 msgstr "ቀዳሚ ሳምንት"
 
+#: src/features/career/resume-facts.tsx
+msgid "Previously forgotten"
+msgstr "ቀደም ሲል የተረሳ"
+
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Primary resume"
 msgstr "ዋና የስራ ልምድ ማስረጃ"
@@ -5646,6 +5721,7 @@ msgid "Publisher"
 msgstr "አታሚ"
 
 #: src/features/career/facts.tsx
+#: src/features/career/resume-facts.tsx
 msgid "Pull facts from my resume"
 msgstr "ከሕይወት ታሪኬ እውነታዎችን አውጣ"
 
@@ -5668,6 +5744,10 @@ msgstr "እነሱን የሚጠይቋቸው ጥያቄዎች"
 #: src/features/settings/providers.ts
 msgid "Rate limited"
 msgstr "የጥያቄ ገደብ ተደርሷል"
+
+#: src/features/career/resume-facts.tsx
+msgid "Re-add this forgotten fact: {text}"
+msgstr "ይህን የተረሳ እውነታ እንደገና ጨምር፦ {text}"
 
 #: src/features/public/ats-messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -6093,6 +6173,7 @@ msgstr "ውጤት"
 #: src/features/applications/StageSheet.tsx
 #: src/features/career/schedules.tsx
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/new.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
@@ -6137,6 +6218,7 @@ msgstr "የስራ ልምድ ማስረጃዎች"
 #: src/features/career/shared.tsx
 #: src/features/career/stories.tsx
 #: src/features/documents/actions.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/library.tsx
 #: src/features/documents/search.tsx
 #: src/features/documents/trash.tsx
@@ -6170,6 +6252,10 @@ msgstr "ይከልሱና ይቀጥሉ"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Review it"
 msgstr "ይከልሱት"
+
+#: src/features/career/resume-facts.tsx
+msgid "Review resume facts"
+msgstr "የሕይወት ታሪክ እውነታዎችን ገምግም"
 
 #: src/data/career-tools.ts
 msgid "Review the offer first."
@@ -6313,6 +6399,10 @@ msgstr "ቃለ መጠይቁን አስቀምጥ"
 msgid "Save job"
 msgstr "ሥራ አስቀምጥ"
 
+#: src/features/career/resume-facts.tsx
+msgid "Save selected facts"
+msgstr "የተመረጡ እውነታዎችን አስቀምጥ"
+
 #: src/features/public/ats-messages.ts
 msgid "Save the file with every page upright."
 msgstr "እያንዳንዱ ገጽ ቀጥ ብሎ ባለበት ፋይሉን ያስቀምጡ።"
@@ -6320,6 +6410,10 @@ msgstr "እያንዳንዱ ገጽ ቀጥ ብሎ ባለበት ፋይሉን ያስ
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Save these offer terms to compare. Opens in Career → Offers."
 msgstr "እነዚህን የአቅርቦት ውሎች ለማነጻጸር ያስቀምጡ። በሙያ → አቅርቦቶች ውስጥ ይከፈታል።"
+
+#: src/features/career/resume-facts.tsx
+msgid "Save this fact: {text}"
+msgstr "ይህን እውነታ አስቀምጥ፦ {text}"
 
 #: src/features/builder/download/download-screen.tsx
 msgid "Save to Files"
@@ -6362,6 +6456,10 @@ msgstr "በፋይሎች ተቀምጧል"
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Saved to Knowledge as a fact"
 msgstr "እንደ እውነታ ወደ እውቀት ተቀምጧል"
+
+#: src/features/career/resume-facts.tsx
+msgid "Saved: {saved}. Skipped: {skipped}. Existing, corrected or switched-off facts stay unchanged."
+msgstr "የተቀመጡ፦ {saved}። የተዘለሉ፦ {skipped}። ነባር፣ የታረሙ ወይም የተሰናከሉ እውነታዎች አይቀየሩም።"
 
 #: src/features/builder/entry/EntryScreen.tsx
 #: src/features/builder/shared/document.tsx
@@ -6805,6 +6903,10 @@ msgstr "አንዳንድ የሥራ ዝርዝሮችን ማንበብ አልተቻ�
 #: src/features/public/ats-messages.ts
 msgid "Some lines are stored out of reading order."
 msgstr "አንዳንድ መስመሮች ከንባብ ቅደም ተከተል ውጪ ተከማችተዋል።"
+
+#: src/features/career/resume-facts.tsx
+msgid "Some resume text was left out; add other facts yourself."
+msgstr "አንዳንድ የስራ ልምድ ማስረጃ ጽሑፍ ተትቷል፤ ሌሎች እውነታዎችን ራስዎ ያክሉ።"
 
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
@@ -7534,6 +7636,10 @@ msgstr "ይህ የስራ ልምድ ማስረጃ ተቆልፏል። ለውጦች�
 msgid "This resume is long."
 msgstr "ይህ የስራ ልምድ ማስረጃ ረዥም ነው።"
 
+#: src/features/career/resume-facts.tsx
+msgid "This resume is no longer current. Choose a resume and review it again."
+msgstr "ይህ የሕይወት ታሪክ ከእንግዲህ ወቅታዊ አይደለም። የሕይወት ታሪክ ይምረጡና እንደገና ይገምግሙት።"
+
 #: src/features/public/resume.tsx
 msgid "This resume is password protected. Open its public link in your browser to enter the password."
 msgstr "ይህ የሙያ ማስታወሻ በይለፍ ቃል የተጠበቀ ነው። የይለፍ ቃሉን ለማስገባት ይፋዊ አገናኙን በአሳሽዎ ይክፈቱ።"
@@ -7781,6 +7887,15 @@ msgstr "የተጻፈ ስም"
 msgid "Typography"
 msgstr "ታይፖግራፊ"
 
+#: src/features/documents/archive.tsx
+msgid "Unarchive"
+msgstr "ከማህደር አውጣ"
+
+#. placeholder {0}: item.name
+#: src/features/documents/archive.tsx
+msgid "Unarchived “{0}”"
+msgstr "“{0}” ከማህደር ወጥቷል"
+
 #: src/features/applications/actions.ts
 #: src/features/builder/assistant/proposals-screen.tsx
 #: src/features/builder/check/CheckScreen.tsx
@@ -7792,6 +7907,7 @@ msgstr "ታይፖግራፊ"
 #: src/features/builder/shared/document.tsx
 #: src/features/builder/shared/entries.ts
 #: src/features/career/facts.tsx
+#: src/features/documents/archive.tsx
 #: src/features/documents/shared.tsx
 #: src/features/today/screen.tsx
 msgid "Undo"
