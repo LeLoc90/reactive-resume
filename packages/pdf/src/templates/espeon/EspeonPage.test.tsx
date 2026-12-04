@@ -43,6 +43,12 @@ describe("Espeon", () => {
 			expect(first).toContain(data.sections.experience.items[0]?.company);
 			expect(first).toContain(data.sections.projects.items[0]?.name);
 			expect(first).toMatch(/SKILLS.*PROJECTS.*LANGUAGES/u);
+			const xPosition = (text: string) => {
+				const item = content.items.find((entry) => "str" in entry && entry.str.startsWith(text));
+				if (!item || !("str" in item)) throw Error(`Missing PDF text: ${text}`);
+				return item.transform[4];
+			};
+			expect(xPosition("EXPERIENCE")).toBeCloseTo(xPosition("March 2022"), 0);
 		} finally {
 			await task.destroy();
 		}
