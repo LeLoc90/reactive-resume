@@ -88,7 +88,7 @@ function useEspeonTemplate() {
 			},
 			sectionGroup: { rowGap: sectionGap },
 			headerInset,
-			section: { rowGap: metrics.gapY(0.75) },
+			section: { rowGap: metrics.gapY(1.75) },
 			item: { rowGap: metrics.gapY(0.35) },
 			richListItemMarker: { ...base.richListItemMarker, color: markerColor },
 			sectionHeading: {
@@ -96,7 +96,7 @@ function useEspeonTemplate() {
 				textTransform: "uppercase",
 				borderBottomWidth: 0.5,
 				borderBottomColor: "#888888",
-				paddingBottom: metrics.gapY(0.7),
+				paddingBottom: metrics.gapY(1.7),
 				...(r.rtl ? { paddingRight: metrics.gapX(2) } : { paddingLeft: metrics.gapX(2) }),
 				textAlign: r.sectionHeadingTextAlign,
 			},
