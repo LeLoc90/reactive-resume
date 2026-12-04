@@ -18,7 +18,7 @@ import { useEditorStore } from "../store";
 import { DecimalInput, Field } from "./fields";
 import { useTemplateThumbnail } from "./thumbnails";
 import { Chip, FilterField } from "@/components/calm/filter-bar";
-import { templates } from "@/dialogs/resume/template/data";
+import { getTemplateDescription, templates } from "@/dialogs/resume/template/data";
 import { useResumeData, useResumeStore, useUpdateResumeData } from "@/features/resume/builder/draft";
 import { undoToast } from "@/features/resume/builder/undo-toast";
 
@@ -78,7 +78,7 @@ export function TemplateGroup({ crumb, onUse }: TemplateGroupProps) {
 	const shown = TEMPLATE_IDS.filter(
 		(id) =>
 			matchesFilter(id, filter) &&
-			[templates[id].name, i18n._(templates[id].description), ...templates[id].tags.map((tag) => i18n._(tag))]
+			[templates[id].name, getTemplateDescription(id, i18n), ...templates[id].tags.map((tag) => i18n._(tag))]
 				.join(" ")
 				.toLocaleLowerCase()
 				.includes(query.trim().toLocaleLowerCase()),
@@ -170,7 +170,7 @@ export function TemplateGroup({ crumb, onUse }: TemplateGroupProps) {
 					<span className="t-small text-ink-3">{styleTags(chosen)}</span>
 					<span className="sr-only">{preview ? t`Previewing` : t`Current`}</span>
 				</div>
-				<p className="t-small text-ink-2">{i18n._(templates[chosen].description)}</p>
+				<p className="t-small text-ink-2">{getTemplateDescription(chosen, i18n)}</p>
 				{!templateLayouts[chosen].atsSafe && (
 					<p className="flex items-center gap-1.5 t-small text-warn-text">
 						<Icon name="warning-circle" size={16} />

@@ -62,11 +62,13 @@ export type TemplateStyleSlots = {
 	inlineItemHeaderLeading?: TemplateStyleSlot;
 	inlineItemHeaderMiddle?: TemplateStyleSlot;
 	inlineItemHeaderTrailing?: TemplateStyleSlot;
+	inlineSkillsName?: TemplateStyleSlot;
 	sectionItemHeader?: TemplateStyleSlot;
 	section?: TemplateStyleSlot;
 	sectionHeading?: TemplateStyleSlot;
 	sectionHeadingContainer?: TemplateStyleSlot;
 	sectionHeadingIcon?: TemplateIconSlot;
+	sectionItemMarker?: TemplateIconSlot;
 	sectionItems?: TemplateStyleSlot;
 	item?: TemplateStyleSlot;
 	levelContainer?: TemplateStyleSlot;
@@ -74,6 +76,7 @@ export type TemplateStyleSlots = {
 	levelItemActive?: TemplateStyleSlot;
 	levelItemInactive?: TemplateStyleSlot;
 	icon?: TemplateIconSlot;
+	contactIcon?: TemplateIconSlot;
 };
 
 export type ItemSection<T> = {

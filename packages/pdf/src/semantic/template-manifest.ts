@@ -7,6 +7,7 @@ import { bronzorSemanticManifest } from "../templates/bronzor/semantic";
 import { chikoritaSemanticManifest } from "../templates/chikorita/semantic";
 import { ditgarSemanticManifest } from "../templates/ditgar/semantic";
 import { dittoSemanticManifest } from "../templates/ditto/semantic";
+import { espeonSemanticManifest } from "../templates/espeon/semantic";
 import { gengarSemanticManifest } from "../templates/gengar/semantic";
 import { glalieSemanticManifest } from "../templates/glalie/semantic";
 import { kakunaSemanticManifest } from "../templates/kakuna/semantic";
@@ -20,6 +21,7 @@ import { porygonSemanticManifest } from "../templates/porygon/semantic";
 import { rhyhornSemanticManifest } from "../templates/rhyhorn/semantic";
 import { scizorSemanticManifest } from "../templates/scizor/semantic";
 import { smeargleSemanticManifest } from "../templates/smeargle/semantic";
+import { umbreonSemanticManifest } from "../templates/umbreon/semantic";
 import { SHARED_BINDING_REGISTRY } from "./binding-inventory";
 import { entryHeaderParts } from "./shared-parts";
 
@@ -140,11 +142,13 @@ export type TemplateSemanticManifest = {
 };
 
 const TEMPLATE_SEMANTIC_MANIFESTS = {
+	umbreon: umbreonSemanticManifest,
 	azurill: azurillSemanticManifest,
 	bronzor: bronzorSemanticManifest,
 	chikorita: chikoritaSemanticManifest,
 	ditgar: ditgarSemanticManifest,
 	ditto: dittoSemanticManifest,
+	espeon: espeonSemanticManifest,
 	gengar: gengarSemanticManifest,
 	glalie: glalieSemanticManifest,
 	kakuna: kakunaSemanticManifest,

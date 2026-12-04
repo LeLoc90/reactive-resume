@@ -3,8 +3,10 @@
 // accent swatches (40 pt on a 52 pt pitch, two rows) and Custom colour.
 import type { Template } from "@reactive-resume/schema/templates";
 import { t } from "@lingui/core/macro";
-import { useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useRef, useState } from "react";
 import { View } from "react-native";
+import { applyNewResumeTemplate } from "@reactive-resume/schema/resume/template-defaults";
 import { templateLayouts, templateSchema } from "@reactive-resume/schema/templates";
 import { BuilderScreen, editResume, useBuilderParams, useResumeData, useSaveWord } from "../shared/document";
 import { usePageImage } from "../shared/page-band";
@@ -44,6 +46,9 @@ const ATS = "ats-only";
 
 export function TemplateScreen() {
 	const { id } = useBuilderParams();
+	const router = useRouter();
+	const { newResume } = useLocalSearchParams<{ newResume?: string }>();
+	const choosingInitialTemplate = useRef(newResume === "1");
 	const data = useResumeData();
 	const word = useSaveWord();
 	const { source } = usePageImage(id);
@@ -63,10 +68,14 @@ export function TemplateScreen() {
 	const ordered = [...templates.filter((tpl) => tpl === current), ...templates.filter((tpl) => tpl !== current)];
 
 	const apply = (tpl: Template) => {
+		const initial = choosingInitialTemplate.current;
+		choosingInitialTemplate.current = false;
+		if (initial) router.setParams({ newResume: undefined });
 		if (tpl === current) return;
 		haptic("selection");
 		editResume((d) => {
-			d.metadata.template = tpl;
+			if (initial) applyNewResumeTemplate(d, tpl);
+			else d.metadata.template = tpl;
 		});
 		showToast({ message: t`Template changed to ${templateName(tpl)}`, action: undo() });
 	};

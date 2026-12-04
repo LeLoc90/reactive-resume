@@ -1,6 +1,8 @@
+import type { IconName } from "../../forme/icons";
 import type { Style } from "../../forme/style-types";
-import type { TemplateIconSlot, TemplateStyleContext } from "./types";
+import type { TemplateIconProps, TemplateIconSlot, TemplateStyleContext } from "./types";
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
+import type { ReactNode } from "react";
 import { useMemo } from "react";
 import { rgbaStringToHex } from "@reactive-resume/utils/color";
 import { View } from "#react-pdf-renderer";
@@ -37,14 +39,17 @@ export const useTemplateBase = () => {
 export const createIconSlot = ({
 	metadata,
 	accentFor,
+	weight,
 }: {
 	metadata: ResumeData["metadata"];
 	accentFor: (context: TemplateStyleContext) => string;
+	weight?: TemplateIconProps["weight"];
 }): TemplateIconSlot => {
 	return (context) => ({
 		display: metadata.page.hideIcons ? "none" : "flex",
 		size: metadata.typography.body.fontSize,
 		color: accentFor(context),
+		weight,
 	});
 };
 
@@ -54,6 +59,7 @@ type TemplateHeaderStyles = {
 	title: Style;
 	identity: Style;
 	name: Style;
+	headline?: Style | undefined;
 	contactList: Style;
 	contactItem: Style;
 	contactText?: Style | undefined;
@@ -62,17 +68,33 @@ type TemplateHeaderStyles = {
 export const TemplateHeader = ({
 	styles,
 	contactListOutsideTitle = false,
+	decoration,
+	phoneIcon,
+	locationBadge,
 }: {
 	styles: TemplateHeaderStyles;
 	contactListOutsideTitle?: boolean;
+	decoration?: ReactNode;
+	phoneIcon?: IconName;
+	locationBadge?: boolean;
 }) => {
 	const { basics, picture } = useRender();
 	const hasPicture = hasTemplatePicture(picture);
 	const contactList = hasContactDetails(basics) && (
 		<SemanticContactListView style={styles.contactList}>
 			<EmailContactItem email={basics.email} style={styles.contactItem} textStyle={styles.contactText} />
-			<PhoneContactItem phone={basics.phone} style={styles.contactItem} textStyle={styles.contactText} />
-			<LocationContactItem location={basics.location} style={styles.contactItem} textStyle={styles.contactText} />
+			<PhoneContactItem
+				phone={basics.phone}
+				iconName={phoneIcon}
+				style={styles.contactItem}
+				textStyle={styles.contactText}
+			/>
+			<LocationContactItem
+				location={basics.location}
+				badge={locationBadge}
+				style={styles.contactItem}
+				textStyle={styles.contactText}
+			/>
 			<WebsiteContactItem website={basics.website} style={styles.contactItem} textStyle={styles.contactText} />
 			{basics.customFields.map((field) => (
 				<CustomFieldContactItem
@@ -87,12 +109,13 @@ export const TemplateHeader = ({
 
 	return (
 		<SemanticHeaderView style={styles.header}>
+			{decoration}
 			{hasPicture && <SemanticHeaderPicture src={picture.url} style={styles.picture} />}
 
 			<View style={styles.title}>
 				<View style={styles.identity}>
 					<Heading style={styles.name}>{basics.name}</Heading>
-					<Text>{basics.headline}</Text>
+					<Text style={styles.headline}>{basics.headline}</Text>
 				</View>
 				{!contactListOutsideTitle && contactList}
 			</View>

@@ -14,3 +14,11 @@ it("combines hex alpha with icon opacity", () => {
 	const icon = PhosphorIcon({ name: "phone", color: "#00000080", opacity: 0.5 });
 	expect(icon?.props.content).toContain(`fill-opacity="${(128 / 255) * 0.5}"`);
 });
+
+it.each(["diamond", "envelope", "game-controller"])("draws a distinct filled %s", (name) => {
+	const regular = PhosphorIcon({ name });
+	const filled = PhosphorIcon({ name, weight: "fill" });
+
+	expect(filled?.props.content).toContain("<path");
+	expect(filled?.props.content).not.toEqual(regular?.props.content);
+});

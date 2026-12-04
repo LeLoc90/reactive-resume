@@ -30,7 +30,7 @@ function ScopedNewDocumentScreen() {
 				router.replace(`/letter/${letter.id}`);
 			} else {
 				const id = await actions.createResume({ name: t`Untitled resume`, tags: [] });
-				router.replace(`/builder/${id}/design/template`);
+				router.replace({ pathname: "/builder/[id]/design/template", params: { id, newResume: "1" } });
 			}
 		} catch {
 			setError(t`Couldn't create the document. Try again.`);

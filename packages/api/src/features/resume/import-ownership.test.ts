@@ -37,7 +37,7 @@ it.each(ownershipCases)(
 		const file = await createResumePdfFile({ data: source, template: c.template, filename: "ownership.pdf" });
 		const data = await save(file);
 		const basics = { ...source.basics };
-		if (c.template === "persian") basics.name = "JORDAN SAMPLE";
+		if (c.template === "persian" || c.template === "espeon") basics.name = source.basics.name.toUpperCase();
 		if (c.template === "smeargle") basics.headline = [...basics.headline.toUpperCase()].join(" ").replace(/ {3}/g, " ");
 		const pick = (b: ResumeData["basics"]) => ({
 			...b,

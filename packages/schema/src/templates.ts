@@ -6,6 +6,7 @@ export const templateSchema = z.enum([
 	"chikorita",
 	"ditgar",
 	"ditto",
+	"espeon",
 	"gengar",
 	"glalie",
 	"kakuna",
@@ -19,6 +20,7 @@ export const templateSchema = z.enum([
 	"rhyhorn",
 	"scizor",
 	"smeargle",
+	"umbreon",
 ]);
 
 export type Template = z.infer<typeof templateSchema>;
@@ -44,6 +46,7 @@ export const templateLayouts = {
 	chikorita: { columns: 2, sidebarSide: "right", headerPlacement: "main-only", atsSafe: false },
 	ditgar: { columns: 2, sidebarSide: "left", headerPlacement: "sidebar-only", atsSafe: false },
 	ditto: { columns: 2, sidebarSide: "left", headerPlacement: "full-width", atsSafe: false },
+	espeon: oneColumn,
 	gengar: { columns: 2, sidebarSide: "left", headerPlacement: "sidebar-only", atsSafe: false },
 	glalie: { columns: 2, sidebarSide: "left", headerPlacement: "sidebar-only", atsSafe: false },
 	kakuna: oneColumn,
@@ -57,4 +60,5 @@ export const templateLayouts = {
 	rhyhorn: oneColumn,
 	scizor: oneColumn,
 	smeargle: oneColumn,
+	umbreon: { columns: 2, sidebarSide: "right", headerPlacement: "full-width", atsSafe: false },
 } as const satisfies Record<Template, TemplateLayout>;

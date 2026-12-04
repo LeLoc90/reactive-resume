@@ -96,7 +96,7 @@ Feedback comes from fellow community members. Remove contact details and other p
 
 **Templates and Customization**
 
-- 18 templates, including the new Porygon and Smeargle, previewed with your own content
+- 20 templates, including Espeon and Umbreon, previewed with your own content
 - One-column, two-column, and ATS-safe template filters
 - Font presets, custom fonts, colors, spacing, A4 and Letter paper, and left or right sidebars
 - Fit overflowing content by adjusting density, margins, and text size
@@ -229,6 +229,16 @@ Feedback comes from fellow community members. Remove contact details and other p
     <td align="center">
       <img src="apps/web/public/templates/jpg/smeargle.jpg" alt="Smeargle" width="150" />
       <br /><sub><b>Smeargle</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="apps/web/public/templates/jpg/espeon.jpg" alt="Espeon" width="150" />
+      <br /><sub><b>Espeon</b></sub>
+    </td>
+    <td align="center">
+      <img src="apps/web/public/templates/jpg/umbreon.jpg" alt="Umbreon" width="150" />
+      <br /><sub><b>Umbreon</b></sub>
     </td>
   </tr>
 </table>

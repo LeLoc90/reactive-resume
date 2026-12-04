@@ -18,7 +18,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/components/tooltip";
 import { cn } from "@reactive-resume/utils/style";
 import { Chip } from "@/components/calm/filter-bar";
-import { templates } from "@/dialogs/resume/template/data";
+import { getTemplateDescription, templates } from "@/dialogs/resume/template/data";
 
 type Filter = "all" | "one" | "two" | "ats";
 
@@ -189,7 +189,7 @@ export function TemplateGallery() {
 						{t`Sample PDF`}
 					</a>
 				</div>
-				<p className="mt-2.5 t-small text-ink-2">{i18n._(templates[selected].description)}</p>
+				<p className="mt-2.5 t-small text-ink-2">{getTemplateDescription(selected, i18n)}</p>
 				<ul className="mt-3 flex flex-wrap gap-1.5">
 					{templates[selected].tags.map((tag) => (
 						<Badge key={tag.id} variant="outline" render={<li />}>
