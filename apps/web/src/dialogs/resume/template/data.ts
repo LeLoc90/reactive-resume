@@ -75,6 +75,15 @@ export const templates = {
 			msg({ message: "Traditional", context: "Template style tag" }),
 		],
 	},
+	espeon: {
+		name: "Espeon",
+		description: (locale: string) =>
+			locale === "de-DE"
+				? "Einspaltiges Layout mit schrägen Ecken, feinen Trennlinien und übersichtlicher Datumsspalte."
+				: "A single-column layout with angled corners, fine rules, and a dedicated date column.",
+		imageUrl: "/templates/jpg/espeon.jpg",
+		tags: [msg({ message: "Ruled headings", context: "Template style tag" })],
+	},
 	gengar: {
 		name: "Gengar",
 		description: msg`Two-column with accent colors and clean typography; balanced choice for business analysts or operations roles.`,

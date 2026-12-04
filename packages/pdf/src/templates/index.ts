@@ -5,6 +5,7 @@ import { BronzorPage } from "./bronzor/BronzorPage";
 import { ChikoritaPage } from "./chikorita/ChikoritaPage";
 import { DitgarPage } from "./ditgar/DitgarPage";
 import { DittoPage } from "./ditto/DittoPage";
+import { EspeonPage } from "./espeon/EspeonPage";
 import { GengarPage } from "./gengar/GengarPage";
 import { GlaliePage } from "./glalie/GlaliePage";
 import { KakunaPage } from "./kakuna/KakunaPage";
@@ -27,6 +28,7 @@ const templatePages: Partial<Record<Template, TemplatePage>> = {
 	chikorita: ChikoritaPage,
 	ditgar: DitgarPage,
 	ditto: DittoPage,
+	espeon: EspeonPage,
 	gengar: GengarPage,
 	glalie: GlaliePage,
 	kakuna: KakunaPage,

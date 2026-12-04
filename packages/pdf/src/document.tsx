@@ -11,9 +11,8 @@ import { SemanticRenderProvider } from "./semantic/context";
 import { resolveResumeRuntime } from "./semantic/resolve";
 import { getTemplatePage } from "./templates";
 import { shouldShowResumeHeader } from "./templates/shared/cover-letter";
-import { isSectionVisible } from "./templates/shared/filtering";
+import { isDedicatedProjectsPage, isSectionVisible } from "./templates/shared/filtering";
 import { getTemplatePageMinHeightStyle, getTemplatePageSize } from "./templates/shared/page-size";
-import { isUmbreonProjectsPage } from "./templates/umbreon/UmbreonPage";
 
 export type TemplatePageProps = {
 	page: LayoutPage;
@@ -36,7 +35,7 @@ const getLayoutPageKey = (page: LayoutPage, pageIndex: number) =>
 
 export const ResumeDocument = ({ data, template, renderOptions }: ResumeDocumentProps) => {
 	const TemplatePageComponent = getTemplatePage(template);
-	const hideEmptyProjects = template === "umbreon" && !isSectionVisible("projects", data);
+	const hideEmptyProjects = (template === "umbreon" || template === "espeon") && !isSectionVisible("projects", data);
 	const scripts = useMemo(() => resumeContentScripts(data), [data]);
 	const typography = useMemo(
 		() =>
@@ -75,7 +74,7 @@ export const ResumeDocument = ({ data, template, renderOptions }: ResumeDocument
 					hyphenation={resumeData.metadata.typography.hyphenation === true ? "auto" : "manual"}
 				>
 					{resumeData.metadata.layout.pages.map((page, index) => {
-						if (hideEmptyProjects && index > 0 && isUmbreonProjectsPage(page)) return null;
+						if (hideEmptyProjects && index > 0 && isDedicatedProjectsPage(page)) return null;
 						return (
 							<TemplatePageComponent
 								key={getLayoutPageKey(page, index)}

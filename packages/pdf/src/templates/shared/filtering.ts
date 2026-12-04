@@ -1,4 +1,4 @@
-import type { CustomSectionType, Summary } from "@reactive-resume/schema/resume/data";
+import type { CustomSectionType, LayoutPage, Summary } from "@reactive-resume/schema/resume/data";
 
 type HiddenItem = {
 	hidden: boolean;
@@ -133,3 +133,6 @@ export const isSectionVisible = (sectionId: string, data: FilterableData): boole
 export const filterSections = (sectionIds: string[], data: FilterableData): string[] => {
 	return sectionIds.filter((sectionId) => isSectionVisible(sectionId, data));
 };
+
+export const isDedicatedProjectsPage = (page: LayoutPage) =>
+	page.fullWidth && page.main.length === 1 && page.main[0] === "projects" && page.sidebar.length === 0;

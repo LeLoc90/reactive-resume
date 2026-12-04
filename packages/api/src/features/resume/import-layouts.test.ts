@@ -49,7 +49,7 @@ it.each(pdfImportCases)(
 		const file = await createResumePdfFile({ data: source, template: c.template, filename: "regression.pdf" });
 		const data = await save(file);
 		const expectedBasics = { ...source.basics };
-		if (c.template === "persian") expectedBasics.name = "JORDAN SAMPLE";
+		if (c.template === "persian" || c.template === "espeon") expectedBasics.name = source.basics.name.toUpperCase();
 		if (c.template === "smeargle") expectedBasics.headline = "P R O D U C T & P L A T F O R M L E A D";
 		expect(data.basics).toEqual(expectedBasics);
 		expect(pdfExperienceFields(data.sections.experience.items)).toEqual(

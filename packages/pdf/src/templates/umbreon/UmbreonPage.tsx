@@ -16,7 +16,7 @@ import {
 	WebsiteContactItem,
 } from "../shared/contact-item";
 import { TemplateProvider } from "../shared/context";
-import { filterSections } from "../shared/filtering";
+import { filterSections, isDedicatedProjectsPage } from "../shared/filtering";
 import { hasTemplatePicture } from "../shared/picture";
 import {
 	Heading,
@@ -37,7 +37,7 @@ const sidebarForeground = "#FFFFFF";
 
 export function UmbreonPage({ page, pageSize, pageMinHeightStyle, showHeader, pageNumber }: TemplatePageProps) {
 	const data = useRender();
-	const projectPage = !showHeader && isUmbreonProjectsPage(page);
+	const projectPage = !showHeader && isDedicatedProjectsPage(page);
 	const { colors, styles } = useUmbreonTemplate(projectPage);
 	const pageNodeKey = semanticNodeKeys.page(pageNumber);
 	const headerNodeKey = semanticNodeKeys.header(semanticNodeKeys.region(pageNodeKey, "header"));
@@ -123,10 +123,6 @@ function HeaderDetails({
 			)}
 		</SemanticTemplatePartView>
 	);
-}
-
-export function isUmbreonProjectsPage(page: TemplatePageProps["page"]) {
-	return page.fullWidth && page.main.length === 1 && page.main[0] === "projects" && page.sidebar.length === 0;
 }
 
 function useUmbreonTemplate(projectPage: boolean) {
