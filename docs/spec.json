@@ -192707,8 +192707,8 @@
 						"type": "object",
 						"properties": {
 							"template": {
-								"default": "onyx",
 								"description": "The template to use for the resume. Determines the overall design and appearance of the resume.",
+								"default": "onyx",
 								"type": "string",
 								"enum": [
 									"azurill",

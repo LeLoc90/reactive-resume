@@ -786,9 +786,8 @@ export type StyleRule = z.infer<typeof styleRuleSchema>;
 export type StyleRuleTarget = z.infer<typeof styleRuleTargetSchema>;
 
 export const metadataSchema = z.object({
-	template: templateSchema
-		.catch(({ input }) => (input === "2mt" ? "umbreon" : "onyx"))
-		.meta({ default: "onyx" })
+	template: z
+		.preprocess((input) => (input === "2mt" ? "umbreon" : input), templateSchema.catch("onyx"))
 		.describe("The template to use for the resume. Determines the overall design and appearance of the resume."),
 	layout: layoutSchema.describe(
 		"The layout of the resume. Determines the structure and arrangement of the sections on the resume.",
