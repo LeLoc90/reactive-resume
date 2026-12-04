@@ -61,7 +61,7 @@ import { entryLayoutOf, leadsWithRole } from "./entry-header";
 import { filterItems, hasVisibleItems, isSectionVisible, isVisibleSummary } from "./filtering";
 import { parseStyleFontSize } from "./icon-size";
 import { LevelDisplay } from "./level-display";
-import { getTemplateMetrics } from "./metrics";
+import { getDateColumnMetrics, getTemplateMetrics, inlineSkillsColumnGap } from "./metrics";
 import {
 	Bold,
 	Div,
@@ -100,6 +100,7 @@ type SectionItemsProps = {
 type SectionItemProps = {
 	itemId: string;
 	children: ReactNode;
+	keepTogether?: boolean | undefined;
 	style?: StyleInput;
 	/** Room added at the item's start on top of its own padding: the date column's dates sit there. */
 	indent?: number | undefined;
@@ -527,7 +528,7 @@ const SectionItems = ({ children, columns = 1 }: SectionItemsProps) => {
 	);
 };
 
-const SectionItem = ({ itemId, children, style, indent, showMarker = true }: SectionItemProps) => {
+const SectionItem = ({ itemId, children, style, indent, showMarker = true, keepTogether }: SectionItemProps) => {
 	const { rtl, metadata } = useRender();
 	const sectionItemsNodeKey = useSemanticNodeKey();
 	const itemNodeKey = sectionItemsNodeKey ? semanticNodeKeys.item(sectionItemsNodeKey, itemId) : undefined;
@@ -559,6 +560,7 @@ const SectionItem = ({ itemId, children, style, indent, showMarker = true }: Sec
 			<SemanticNodeKeyProvider nodeKey={itemNodeKey}>
 				<Div
 					nodeKey={itemNodeKey}
+					wrap={keepTogether ? false : undefined}
 					style={withIndent(
 						itemStyle,
 						sectionItemStyle,
@@ -859,8 +861,11 @@ const useEntryHeader = (sectionType: string, columns: number) => {
 	const startInset =
 		startBorder(header) + length(header[`padding${side}`] ?? header.paddingHorizontal ?? header.padding);
 	const startMargin = length(header[`margin${side}`] ?? header.marginHorizontal ?? header.margin);
-	const dateWidth = data.metadata.typography.body.fontSize * 11;
-	const dateGap = metrics.gapX(2);
+	const { dateWidth, dateGap } = getDateColumnMetrics(
+		data.metadata.typography.body.fontSize,
+		metrics.itemGapX,
+		data.metadata.template,
+	);
 	const room = dateWidth + dateGap + startMargin + startInset;
 	const dateColumn = layout === "date-column";
 	const dateRowStyle: Style = {
@@ -1469,7 +1474,12 @@ const DatedItemSection = ({
 				{items.map((item) => {
 					const fields = item as unknown as Record<string, string>;
 					return (
-						<SectionItem key={item.id} itemId={item.id} indent={entry.itemIndent}>
+						<SectionItem
+							key={item.id}
+							itemId={item.id}
+							indent={entry.itemIndent}
+							keepTogether={data.metadata.template === "espeon" && sectionType === "projects"}
+						>
 							<SectionItemHeader style={entry.headerStyle}>
 								{entry.layout === "date-column" ? (
 									<EntryHeaderLayout
@@ -1517,7 +1527,7 @@ const ProjectsSection = ({ sectionId = "projects", sectionData }: ItemSectionPro
 const inlineSkillsItemStyle = {
 	flexDirection: "row",
 	alignItems: "baseline",
-	columnGap: 4,
+	columnGap: inlineSkillsColumnGap,
 } satisfies Style;
 
 /**
@@ -1551,6 +1561,7 @@ const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<S
 	const skills = sectionData ?? data.sections.skills;
 	const items = getVisibleItems(skills, "skills");
 	const inlineStyle = useTemplateStyle("inline");
+	const inlineSkillsName = useTemplateStyle("inlineSkillsName");
 	const metrics = getTemplateMetrics(data.metadata.page);
 	const skillLevelAfterName = useTemplateFeature("skillLevelAfterName");
 	const placement = useTemplatePlacement();
@@ -1558,7 +1569,9 @@ const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<S
 	if (items.length === 0) return null;
 
 	const isInlineSkillsItem = "layout" in skills && skills.layout === "inline";
-	const nameColumnStyle = isInlineSkillsItem ? inlineSkillsNameColumnStyle[placement] : undefined;
+	const nameColumnStyle = isInlineSkillsItem
+		? composeStyles(inlineSkillsNameColumnStyle[placement], inlineSkillsName)
+		: undefined;
 
 	return (
 		<SectionShell sectionId={sectionId} title={skills.title}>
@@ -1578,7 +1591,7 @@ const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<S
 					return (
 						<SectionItem key={item.id} itemId={item.id} style={getSkillsItemStyle(isInlineSkillsItem, item, metrics)}>
 							{nameColumnStyle ? (
-								<View style={nameColumnStyle} fitWidthGroup={`skills-name:${sectionId}`}>
+								<View style={nameColumnStyle} fitWidthGroup={inlineSkillsName ? undefined : `skills-name:${sectionId}`}>
 									{header}
 									{skillLevelAfterName && <LevelDisplay level={item.level} style={inlineSkillsLevelStyle} />}
 								</View>
@@ -1611,15 +1624,16 @@ const LanguagesSection = ({ sectionId = "languages", sectionData }: ItemSectionP
 	const data = useRender();
 	const languages = sectionData ?? data.sections.languages;
 	const items = getVisibleItems(languages, "languages");
+	const columns = data.metadata.template === "espeon" ? Math.min(items.length, 4) : languages.columns;
 
 	if (items.length === 0) return null;
 
 	return (
 		<SectionShell sectionId={sectionId} title={languages.title}>
-			<SectionItems columns={languages.columns}>
+			<SectionItems columns={columns}>
 				{items.map((item) => (
 					<SectionItem key={item.id} itemId={item.id}>
-						<View style={{ flexGrow: languages.columns > 1 ? 1 : 0 }}>
+						<View style={{ flexGrow: columns > 1 ? 1 : 0 }}>
 							<SectionItemHeader>
 								<Bold semanticField="language">{item.language}</Bold>
 								<Text semanticField="fluency">{item.fluency}</Text>

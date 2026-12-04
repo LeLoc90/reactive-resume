@@ -149,19 +149,32 @@ export const EmailContactItem = ({
 
 type PhoneContactItemProps = {
 	phone: string;
+	iconName?: IconName | undefined;
 	style?: ContactStyle;
 	textStyle?: ContactStyle | undefined;
 	iconColor?: string;
 	primitiveNodeKey?: string | undefined;
 };
 
-export const PhoneContactItem = ({ phone, style, textStyle, iconColor, primitiveNodeKey }: PhoneContactItemProps) => {
+export const PhoneContactItem = ({
+	phone,
+	iconName = "phone",
+	style,
+	textStyle,
+	iconColor,
+	primitiveNodeKey,
+}: PhoneContactItemProps) => {
 	const keys = useContactNodeKeys("phone", undefined, primitiveNodeKey);
 	const visible = useSemanticNodeVisible(keys.primitiveNodeKey);
 	if (!phone || !visible) return null;
 	return (
 		<Link nodeKey={keys.primitiveNodeKey} src={`tel:${phone}`} {...(style ? { style } : {})}>
-			<Icon slot="contactIcon" nodeKey={keys.iconNodeKey} name="phone" {...(iconColor ? { color: iconColor } : {})} />
+			<Icon
+				slot="contactIcon"
+				nodeKey={keys.iconNodeKey}
+				name={iconName}
+				{...(iconColor ? { color: iconColor } : {})}
+			/>
 			<Text nodeKey={keys.fieldNodeKey} style={ltrText(textStyle)}>
 				{phone}
 			</Text>
@@ -171,6 +184,7 @@ export const PhoneContactItem = ({ phone, style, textStyle, iconColor, primitive
 
 type LocationContactItemProps = {
 	location: string;
+	badge?: boolean | undefined;
 	style?: ContactStyle;
 	textStyle?: ContactStyle | undefined;
 	iconColor?: string;
@@ -179,6 +193,7 @@ type LocationContactItemProps = {
 
 export const LocationContactItem = ({
 	location,
+	badge,
 	style,
 	textStyle,
 	iconColor,
@@ -190,7 +205,13 @@ export const LocationContactItem = ({
 	if (!location || !visible) return null;
 	return (
 		<View {...resolvedPdfFlowProps(resolved)} style={composeStyles(style, resolved.style)}>
-			<Icon slot="contactIcon" nodeKey={keys.iconNodeKey} name="map-pin" {...(iconColor ? { color: iconColor } : {})} />
+			<Icon
+				slot="contactIcon"
+				nodeKey={keys.iconNodeKey}
+				name="map-pin"
+				{...(badge ? { badge, weight: "regular" as const } : {})}
+				{...(iconColor ? { color: iconColor } : {})}
+			/>
 			<Text nodeKey={keys.fieldNodeKey} {...(textStyle ? { style: textStyle } : {})}>
 				{location}
 			</Text>

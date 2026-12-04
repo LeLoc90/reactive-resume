@@ -2,6 +2,13 @@ import type { ResumeData } from "@reactive-resume/schema/resume/data";
 
 type PageMetricsInput = Pick<ResumeData["metadata"]["page"], "gapX" | "gapY" | "marginX" | "marginY">;
 
+export const inlineSkillsColumnGap = 4;
+
+export const getDateColumnMetrics = (fontSize: number, gapX: number, template?: string) => ({
+	dateWidth: fontSize * (template === "espeon" ? 8.1 : 11),
+	dateGap: gapX * 2,
+});
+
 type TemplateMetrics = {
 	page: {
 		paddingHorizontal: number;

@@ -5,14 +5,14 @@
 		"frontend": {
 			"root": "apps/web",
 			"framework": "vite",
-			"buildCommand": "cd ../.. && pnpm build --filter=web",
+			"buildCommand": "cd ../.. && flock /tmp/reactive-resume-vercel-build.lock sh -c 'pnpm build --filter=web'",
 			"outputDirectory": "dist"
 		},
 		"backend": {
 			"root": "apps/server",
 			"runtime": "node",
 			"entrypoint": "vercel.mjs",
-			"buildCommand": "cd ../.. && pnpm build --filter=web --filter=server && node apps/server/dist/prepare-deployment.mjs",
+			"buildCommand": "cd ../.. && flock /tmp/reactive-resume-vercel-build.lock sh -c 'pnpm build --filter=web --filter=server && node apps/server/dist/prepare-deployment.mjs'",
 			"outputDirectory": ".",
 			"functions": {
 				"vercel.mjs": {

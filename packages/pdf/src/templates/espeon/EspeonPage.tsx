@@ -7,17 +7,20 @@ import { useRenderedSectionIds, useResolvedNode } from "../../semantic/context";
 import { semanticNodeKeys } from "../../semantic/node-keys";
 import { TemplateProvider } from "../shared/context";
 import { filterSections } from "../shared/filtering";
+import { getDateColumnMetrics, inlineSkillsColumnGap } from "../shared/metrics";
 import { SemanticRegionView } from "../shared/primitives";
 import { Section } from "../shared/sections";
 import { composeStyles, headerNameLineHeight } from "../shared/styles";
 import { createIconSlot, TemplateHeader, useTemplateBase } from "../shared/template-base";
+import { espeonContactIcons } from "./contact-icons";
 
 const startCorner = { position: "absolute", left: 0, top: 0, width: 184, height: 150 } satisfies Style;
 const endCorner = { position: "absolute", right: 0, top: 0, width: 23, height: 141 } satisfies Style;
-const letterheadRule = '<path fill="none" stroke="#D2D2D2" stroke-width="2" d="M79 148H37V20h145v6"/>';
+const letterheadRule = '<path fill="none" stroke="#D2D2D2" stroke-width="2" d="M37 56V20h145v6"/>';
 const markerColor = "#666666";
-// PDF coordinates are in points. At 96 dpi, 8 px is 6 pt and 32 px is 24 pt.
-const sectionInset = 6;
+// PDF coordinates are in points. At 96 dpi, 8 px is 6 pt, 4 px is 3 pt and 32 px is 24 pt.
+const headingInset = 6;
+const contentInset = headingInset + 3;
 const headerSectionGap = 24;
 
 export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pageNumber }: TemplatePageProps) {
@@ -52,6 +55,13 @@ export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pag
 				</View>
 				{showHeader && (
 					<TemplateHeader
+						phoneIcon="device-mobile"
+						locationBadge
+						decoration={
+							<View
+								style={composeStyles(styles.letterheadFrame, summaryStartsMain ? styles.frameToSummary : undefined)}
+							/>
+						}
 						styles={{
 							...styles.letterhead,
 							header: {
@@ -98,6 +108,7 @@ function useEspeonTemplate() {
 		const headerInset = startPadding(inset);
 		const markerSize = metadata.typography.body.fontSize * 0.62;
 		const headingMarkerSize = metadata.typography.heading.fontSize * 0.75;
+		const { dateWidth, dateGap } = getDateColumnMetrics(metadata.typography.body.fontSize, metrics.itemGapX, "espeon");
 		const accentFor = () => primary;
 		const styles = StyleSheet.create({
 			...base,
@@ -108,10 +119,24 @@ function useEspeonTemplate() {
 				rowGap: sectionGap,
 			},
 			sectionGroup: { rowGap: sectionGap },
-			summaryInset: startPadding(inset - sectionInset),
+			summaryInset: startPadding(inset - contentInset),
 			afterLetterhead: { marginBottom: Math.max(0, headerSectionGap - sectionGap) },
+			letterheadFrame: {
+				position: "absolute",
+				left: 36 - metrics.page.paddingHorizontal,
+				top: 56 - metrics.page.paddingVertical,
+				bottom: 0,
+				width: 43,
+				borderColor: "#D2D2D2",
+				borderLeftWidth: 2,
+				borderBottomWidth: 2,
+			},
+			frameToSummary: {
+				bottom: -(sectionGap + metadata.typography.body.fontSize * metadata.typography.body.lineHeight * 0.5),
+			},
 			section: { rowGap: metrics.gapY(1.75) },
-			sectionItems: startPadding(sectionInset),
+			sectionItems: startPadding(contentInset),
+			inlineSkillsName: { width: dateWidth + dateGap - inlineSkillsColumnGap },
 			// SectionShell adds one point before the heading text when it draws an icon.
 			sectionHeadingContainer: { columnGap: Math.max(0, markerSize + metrics.itemGapX - headingMarkerSize - 1) },
 			item: { rowGap: metrics.gapY(0.35) },
@@ -122,12 +147,13 @@ function useEspeonTemplate() {
 				borderBottomWidth: 0.5,
 				borderBottomColor: "#888888",
 				paddingBottom: metrics.gapY(1.7),
-				...startPadding(sectionInset),
+				...startPadding(headingInset),
 				textAlign: r.sectionHeadingTextAlign,
 			},
 		});
 		const letterhead = {
 			header: {
+				position: "relative",
 				flexDirection: r.row,
 				alignItems: "flex-start",
 				columnGap: metrics.columnGap,
@@ -139,10 +165,11 @@ function useEspeonTemplate() {
 			identity: { ...r.headerIdentity, rowGap: metrics.gapY(0.5) },
 			name: {
 				color: primary,
-				fontSize: metadata.typography.heading.fontSize * 2,
+				fontSize: metadata.typography.heading.fontSize * (18 / 11),
 				lineHeight: headerNameLineHeight,
 				textTransform: "uppercase",
 			},
+			headline: { fontSize: metadata.typography.body.fontSize * 1.6, fontWeight: 700 },
 			contactList: {
 				flexDirection: r.row,
 				flexWrap: "wrap",
@@ -158,7 +185,14 @@ function useEspeonTemplate() {
 				...styles,
 				letterhead,
 				icon: createIconSlot({ metadata, accentFor }),
-				contactIcon: createIconSlot({ metadata, accentFor, weight: "fill" }),
+				contactIcon: {
+					display: metadata.page.hideIcons ? ("none" as const) : ("flex" as const),
+					color: primary,
+					opacity: 0.8544,
+					weight: "fill" as const,
+					size: metadata.typography.body.fontSize * 1.3,
+					paths: espeonContactIcons,
+				},
 				sectionHeadingIcon: {
 					size: headingMarkerSize,
 					color: primary,

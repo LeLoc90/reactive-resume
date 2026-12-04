@@ -62,6 +62,7 @@ export type TemplateStyleSlots = {
 	inlineItemHeaderLeading?: TemplateStyleSlot;
 	inlineItemHeaderMiddle?: TemplateStyleSlot;
 	inlineItemHeaderTrailing?: TemplateStyleSlot;
+	inlineSkillsName?: TemplateStyleSlot;
 	sectionItemHeader?: TemplateStyleSlot;
 	section?: TemplateStyleSlot;
 	sectionHeading?: TemplateStyleSlot;

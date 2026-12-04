@@ -55,6 +55,8 @@ type PhosphorIconProps = {
 	display?: "none" | "flex" | undefined;
 	style?: StyleProp | undefined;
 	weight?: "regular" | "fill" | undefined;
+	badge?: boolean | undefined;
+	paths?: Record<string, readonly string[]> | undefined;
 };
 
 /**
@@ -69,8 +71,11 @@ export function PhosphorIcon({
 	display,
 	style,
 	weight = "regular",
+	badge = false,
+	paths: customPaths,
 }: PhosphorIconProps) {
 	if (display === "none") return null;
+	const customMarkup = customPaths?.[name]?.map((path) => `<path d="${path}"/>`).join("");
 	const file =
 		weight === "fill"
 			? commonFilledIcons.has(name)
@@ -80,7 +85,7 @@ export function PhosphorIcon({
 				? "common"
 				: "rest";
 	const pack = icons.get(file);
-	const markup = pack && Object.hasOwn(pack, name) ? pack[name] : undefined;
+	const markup = customMarkup ?? (pack && Object.hasOwn(pack, name) ? pack[name] : undefined);
 	if (!markup) {
 		if (name && !icons.has(file)) requested.add(file);
 		return null;
@@ -93,15 +98,12 @@ export function PhosphorIcon({
 		color === "currentColor" ? (flat.color ?? "#000000") : color,
 		Number.isFinite(alpha) ? alpha : 1,
 	);
-	return (
-		<Svg
-			viewBox="0 0 256 256"
-			width={size}
-			height={size}
-			content={markup.replaceAll("<path ", `<path ${paint} `)}
-			style={flat}
-		/>
-	);
+	const useBadge = badge && !customMarkup;
+	const paths = markup.replaceAll("<path ", `<path ${useBadge ? 'fill="#ffffff"' : paint} `);
+	const content = useBadge
+		? `<circle cx="128" cy="128" r="120" ${paint}/><g transform="translate(48 48) scale(0.625)">${paths}</g>`
+		: paths;
+	return <Svg viewBox="0 0 256 256" width={size} height={size} content={content} style={flat} />;
 }
 
 /** SVG fill attributes for a CSS colour: hex, with rgba's alpha times `opacity` as `fill-opacity`. */
