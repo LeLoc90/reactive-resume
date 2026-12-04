@@ -97,6 +97,7 @@ function useEspeonTemplate() {
 				borderBottomWidth: 0.5,
 				borderBottomColor: "#888888",
 				paddingBottom: metrics.gapY(0.7),
+				...(r.rtl ? { paddingRight: metrics.gapX(2) } : { paddingLeft: metrics.gapX(2) }),
 				textAlign: r.sectionHeadingTextAlign,
 			},
 		});
