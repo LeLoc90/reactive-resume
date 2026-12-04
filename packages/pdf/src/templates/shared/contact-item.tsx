@@ -62,7 +62,7 @@ export const WebsiteContactItem = ({
 
 	return (
 		<Link nodeKey={keys.primitiveNodeKey} src={website.url} {...(style ? { style } : {})}>
-			<Icon nodeKey={keys.iconNodeKey} name="globe" {...(iconColor ? { color: iconColor } : {})} />
+			<Icon slot="contactIcon" nodeKey={keys.iconNodeKey} name="globe" {...(iconColor ? { color: iconColor } : {})} />
 			<Text nodeKey={keys.fieldNodeKey} style={ltrText(textStyle)}>
 				{getWebsiteDisplayText(website)}
 			</Text>
@@ -83,7 +83,12 @@ export const CustomFieldContactItem = ({
 	const visible = useSemanticNodeVisible(keys.primitiveNodeKey);
 	const children = (
 		<>
-			<Icon nodeKey={keys.iconNodeKey} name={field.icon as IconName} {...(iconColor ? { color: iconColor } : {})} />
+			<Icon
+				slot="contactIcon"
+				nodeKey={keys.iconNodeKey}
+				name={field.icon as IconName}
+				{...(iconColor ? { color: iconColor } : {})}
+			/>
 			<Text nodeKey={keys.fieldNodeKey} {...(textStyle ? { style: textStyle } : {})}>
 				{field.text}
 			</Text>
@@ -129,7 +134,12 @@ export const EmailContactItem = ({
 	if (!email || !visible) return null;
 	return (
 		<Link nodeKey={keys.primitiveNodeKey} src={`mailto:${email}`} {...(style ? { style } : {})}>
-			<Icon nodeKey={keys.iconNodeKey} name={iconName} {...(iconColor ? { color: iconColor } : {})} />
+			<Icon
+				slot="contactIcon"
+				nodeKey={keys.iconNodeKey}
+				name={iconName}
+				{...(iconColor ? { color: iconColor } : {})}
+			/>
 			<Text nodeKey={keys.fieldNodeKey} style={ltrText(textStyle)}>
 				{email}
 			</Text>
@@ -151,7 +161,7 @@ export const PhoneContactItem = ({ phone, style, textStyle, iconColor, primitive
 	if (!phone || !visible) return null;
 	return (
 		<Link nodeKey={keys.primitiveNodeKey} src={`tel:${phone}`} {...(style ? { style } : {})}>
-			<Icon nodeKey={keys.iconNodeKey} name="phone" {...(iconColor ? { color: iconColor } : {})} />
+			<Icon slot="contactIcon" nodeKey={keys.iconNodeKey} name="phone" {...(iconColor ? { color: iconColor } : {})} />
 			<Text nodeKey={keys.fieldNodeKey} style={ltrText(textStyle)}>
 				{phone}
 			</Text>
@@ -180,7 +190,7 @@ export const LocationContactItem = ({
 	if (!location || !visible) return null;
 	return (
 		<View {...resolvedPdfFlowProps(resolved)} style={composeStyles(style, resolved.style)}>
-			<Icon nodeKey={keys.iconNodeKey} name="map-pin" {...(iconColor ? { color: iconColor } : {})} />
+			<Icon slot="contactIcon" nodeKey={keys.iconNodeKey} name="map-pin" {...(iconColor ? { color: iconColor } : {})} />
 			<Text nodeKey={keys.fieldNodeKey} {...(textStyle ? { style: textStyle } : {})}>
 				{location}
 			</Text>

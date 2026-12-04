@@ -238,9 +238,10 @@ export const Icon = ({
 	style,
 	size: sizeProp,
 	nodeKey,
+	slot = "icon",
 	...props
-}: ComponentProps<typeof PhosphorIcon> & { nodeKey?: string | undefined }) => {
-	const { style: iconStyle, size: templateSize, ...iconProps } = useTemplateIconSlot("icon");
+}: ComponentProps<typeof PhosphorIcon> & { nodeKey?: string | undefined; slot?: "icon" | "contactIcon" }) => {
+	const { style: iconStyle, size: templateSize, ...iconProps } = useTemplateIconSlot(slot);
 	const composedStyle = composeStyles(asStyleInput(iconStyle), asStyleInput(style));
 	const templateIconSize =
 		typeof templateSize === "number" || typeof templateSize === "string" ? templateSize : undefined;

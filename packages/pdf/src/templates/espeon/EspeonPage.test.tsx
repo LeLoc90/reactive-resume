@@ -3,6 +3,7 @@ import * as forme from "@formepdf/core";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { sampleResumeData } from "@reactive-resume/schema/resume/sample";
 import { applyNewResumeTemplate } from "@reactive-resume/schema/resume/template-defaults";
+import { PhosphorIcon } from "../../forme/icons";
 import { renderResume } from "../../forme/render";
 import { renderResumeWebPage } from "../../html/web-page";
 
@@ -63,5 +64,15 @@ describe("Espeon", () => {
 		expect(html).toContain("mailto:");
 		expect(html).toContain(data.sections.projects.items[0]?.name);
 		expect(html).toContain('data-region="header"');
+		expect(html).toContain('stroke="#D2D2D2" stroke-width="2"');
+		for (const [name, color] of [
+			["envelope", "#9a173f"],
+			["game-controller", "#9a173f"],
+			["diamond", "#666666"],
+		] as const) {
+			const icon = PhosphorIcon({ name, color, weight: "fill" });
+			expect(icon?.props.content).toBeTruthy();
+			expect(html).toContain(icon?.props.content);
+		}
 	});
 });

@@ -12,9 +12,10 @@ import { Section } from "../shared/sections";
 import { composeStyles, headerNameLineHeight } from "../shared/styles";
 import { createIconSlot, TemplateHeader, useTemplateBase } from "../shared/template-base";
 
-const startCorner = { position: "absolute", left: 0, top: 0, width: 79, height: 149 } satisfies Style;
+const startCorner = { position: "absolute", left: 0, top: 0, width: 184, height: 150 } satisfies Style;
 const endCorner = { position: "absolute", right: 0, top: 0, width: 23, height: 141 } satisfies Style;
-const letterheadRule = '<path fill="none" stroke="#D2D2D2" stroke-width="1" d="M37 20v128h42"/>';
+const letterheadRule = '<path fill="none" stroke="#D2D2D2" stroke-width="2" d="M79 148H37V20h145v6"/>';
+const markerColor = "#666666";
 
 export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pageNumber }: TemplatePageProps) {
 	const data = useRender();
@@ -31,7 +32,7 @@ export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pag
 					<Svg
 						width={startCorner.width}
 						height={startCorner.height}
-						viewBox="0 0 79 149"
+						viewBox="0 0 184 150"
 						content={`${showHeader ? letterheadRule : ""}<path fill="${colors.primary}" d="M0 0h38v38ZM21 31l24 25H21Z"/>`}
 					/>
 				</View>
@@ -75,6 +76,8 @@ function useEspeonTemplate() {
 		const sectionGap = metrics.gapY(2.5);
 		const inset = metrics.page.paddingHorizontal * 3;
 		const headerInset = r.rtl ? { paddingRight: inset } : { paddingLeft: inset };
+		const markerSize = metadata.typography.body.fontSize * 0.62;
+		const accentFor = () => primary;
 		const styles = StyleSheet.create({
 			...base,
 			page: {
@@ -87,6 +90,7 @@ function useEspeonTemplate() {
 			headerInset,
 			section: { rowGap: metrics.gapY(0.75) },
 			item: { rowGap: metrics.gapY(0.35) },
+			richListItemMarker: { ...base.richListItemMarker, color: markerColor },
 			sectionHeading: {
 				color: primary,
 				textTransform: "uppercase",
@@ -127,8 +131,23 @@ function useEspeonTemplate() {
 			styles: {
 				...styles,
 				letterhead,
-				icon: createIconSlot({ metadata, accentFor: () => primary }),
-				sectionHeadingIcon: { size: metadata.typography.heading.fontSize * 0.75, color: primary },
+				icon: createIconSlot({ metadata, accentFor }),
+				contactIcon: createIconSlot({ metadata, accentFor, weight: "fill" }),
+				sectionHeadingIcon: {
+					size: metadata.typography.heading.fontSize * 0.75,
+					color: primary,
+					weight: "fill" as const,
+				},
+				sectionItemMarker: {
+					size: markerSize,
+					color: markerColor,
+					weight: "fill" as const,
+					style: {
+						position: "absolute",
+						top: (metadata.typography.body.fontSize * metadata.typography.body.lineHeight - markerSize) / 2,
+						...r.anchorToStart(),
+					} satisfies Style,
+				},
 			},
 		};
 	}, [metadata, r, foreground, background, primary, metrics, base]);

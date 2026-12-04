@@ -1,5 +1,5 @@
 import type { Style } from "../../forme/style-types";
-import type { TemplateIconSlot, TemplateStyleContext } from "./types";
+import type { TemplateIconProps, TemplateIconSlot, TemplateStyleContext } from "./types";
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
 import { useMemo } from "react";
 import { rgbaStringToHex } from "@reactive-resume/utils/color";
@@ -37,14 +37,17 @@ export const useTemplateBase = () => {
 export const createIconSlot = ({
 	metadata,
 	accentFor,
+	weight,
 }: {
 	metadata: ResumeData["metadata"];
 	accentFor: (context: TemplateStyleContext) => string;
+	weight?: TemplateIconProps["weight"];
 }): TemplateIconSlot => {
 	return (context) => ({
 		display: metadata.page.hideIcons ? "none" : "flex",
 		size: metadata.typography.body.fontSize,
 		color: accentFor(context),
+		weight,
 	});
 };
 
