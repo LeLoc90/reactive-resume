@@ -35,7 +35,7 @@ const getLayoutPageKey = (page: LayoutPage, pageIndex: number) =>
 
 export const ResumeDocument = ({ data, template, renderOptions }: ResumeDocumentProps) => {
 	const TemplatePageComponent = getTemplatePage(template);
-	const hideEmptyProjects = (template === "umbreon" || template === "espeon") && !isSectionVisible("projects", data);
+	const hideEmptyProjects = template === "umbreon" && !isSectionVisible("projects", data);
 	const scripts = useMemo(() => resumeContentScripts(data), [data]);
 	const typography = useMemo(
 		() =>

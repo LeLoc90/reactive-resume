@@ -43,6 +43,7 @@ function applyEspeonDefaults(data: ResumeData) {
 				"experience",
 				"education",
 				"skills",
+				"projects",
 				"certifications",
 				"languages",
 				"awards",
@@ -54,7 +55,6 @@ function applyEspeonDefaults(data: ResumeData) {
 			],
 			sidebar: [],
 		},
-		{ fullWidth: true, main: ["projects"], sidebar: [] },
 	];
 	Object.assign(metadata.page, { marginX: 21, marginY: 20, gapY: 4, hideSectionIcons: false });
 	metadata.design.colors.primary = "rgba(154, 23, 63, 1)";
