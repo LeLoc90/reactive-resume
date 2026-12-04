@@ -1,7 +1,7 @@
 {
 	"info": {
 		"title": "Reactive Resume",
-		"version": "6.1.1",
+		"version": "6.1.2",
 		"description": "Reactive Resume API. Mutations do not support Idempotency-Key. Do not automatically retry POST, PUT, PATCH or DELETE requests after a timeout: first read the resource to determine whether the operation succeeded. Existing enum values and response shapes are retained for compatibility.",
 		"license": {
 			"name": "MIT",
@@ -5933,7 +5933,8 @@
 														"porygon",
 														"rhyhorn",
 														"scizor",
-														"smeargle"
+														"smeargle",
+														"umbreon"
 													],
 													"type": "string",
 													"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -10531,7 +10532,8 @@
 														"porygon",
 														"rhyhorn",
 														"scizor",
-														"smeargle"
+														"smeargle",
+														"umbreon"
 													],
 													"type": "string",
 													"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -42785,7 +42787,8 @@
 																		"porygon",
 																		"rhyhorn",
 																		"scizor",
-																		"smeargle"
+																		"smeargle",
+																		"umbreon"
 																	],
 																	"type": "string",
 																	"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -50491,7 +50494,8 @@
 																			"porygon",
 																			"rhyhorn",
 																			"scizor",
-																			"smeargle"
+																			"smeargle",
+																			"umbreon"
 																		],
 																		"type": "string",
 																		"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -51256,7 +51260,8 @@
 																			"porygon",
 																			"rhyhorn",
 																			"scizor",
-																			"smeargle"
+																			"smeargle",
+																			"umbreon"
 																		],
 																		"type": "string",
 																		"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -70286,7 +70291,8 @@
 																			"porygon",
 																			"rhyhorn",
 																			"scizor",
-																			"smeargle"
+																			"smeargle",
+																			"umbreon"
 																		],
 																		"type": "string",
 																		"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -70985,7 +70991,8 @@
 											"porygon",
 											"rhyhorn",
 											"scizor",
-											"smeargle"
+											"smeargle",
+											"umbreon"
 										],
 										"type": "string"
 									},
@@ -71256,7 +71263,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -72111,7 +72119,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -72809,7 +72818,8 @@
 											"porygon",
 											"rhyhorn",
 											"scizor",
-											"smeargle"
+											"smeargle",
+											"umbreon"
 										],
 										"type": "string",
 										"description": "Sets the letter's own template, which unlinks its design."
@@ -73512,7 +73522,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -74302,7 +74313,8 @@
 											"porygon",
 											"rhyhorn",
 											"scizor",
-											"smeargle"
+											"smeargle",
+											"umbreon"
 										],
 										"type": "string",
 										"description": "Sets the letter's own template, which unlinks its design."
@@ -75005,7 +75017,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -75886,7 +75899,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -76759,7 +76773,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -77614,7 +77629,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -78354,7 +78370,8 @@
 																	"porygon",
 																	"rhyhorn",
 																	"scizor",
-																	"smeargle"
+																	"smeargle",
+																	"umbreon"
 																],
 																"type": "string",
 																"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -79048,7 +79065,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -80305,7 +80323,8 @@
 																		"porygon",
 																		"rhyhorn",
 																		"scizor",
-																		"smeargle"
+																		"smeargle",
+																		"umbreon"
 																	],
 																	"type": "string",
 																	"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -81305,7 +81324,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -88298,7 +88318,8 @@
 																		"porygon",
 																		"rhyhorn",
 																		"scizor",
-																		"smeargle"
+																		"smeargle",
+																		"umbreon"
 																	],
 																	"type": "string",
 																	"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -95229,7 +95250,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -97119,7 +97141,8 @@
 											"porygon",
 											"rhyhorn",
 											"scizor",
-											"smeargle"
+											"smeargle",
+											"umbreon"
 										],
 										"type": "string",
 										"description": "The template to start in, such as one chosen in the template gallery. The default when omitted."
@@ -101262,7 +101285,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -105945,7 +105969,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -110928,7 +110953,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -115818,7 +115844,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -120699,7 +120726,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -125368,7 +125396,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -130040,7 +130069,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -134762,7 +134792,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -140192,7 +140223,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -145004,7 +145036,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -147249,7 +147282,8 @@
 																	"porygon",
 																	"rhyhorn",
 																	"scizor",
-																	"smeargle"
+																	"smeargle",
+																	"umbreon"
 																],
 																"type": "string",
 																"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -153399,7 +153433,8 @@
 																		"porygon",
 																		"rhyhorn",
 																		"scizor",
-																		"smeargle"
+																		"smeargle",
+																		"umbreon"
 																	],
 																	"type": "string",
 																	"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -158018,7 +158053,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -163341,7 +163377,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -164502,7 +164539,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -165348,7 +165386,8 @@
 																	"porygon",
 																	"rhyhorn",
 																	"scizor",
-																	"smeargle"
+																	"smeargle",
+																	"umbreon"
 																],
 																"type": "string",
 																"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -166042,7 +166081,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -166922,7 +166962,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -167990,7 +168031,8 @@
 																"porygon",
 																"rhyhorn",
 																"scizor",
-																"smeargle"
+																"smeargle",
+																"umbreon"
 															],
 															"type": "string",
 															"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -172963,7 +173005,8 @@
 																		"porygon",
 																		"rhyhorn",
 																		"scizor",
-																		"smeargle"
+																		"smeargle",
+																		"umbreon"
 																	],
 																	"type": "string",
 																	"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -182120,7 +182163,8 @@
 														"porygon",
 														"rhyhorn",
 														"scizor",
-														"smeargle"
+														"smeargle",
+														"umbreon"
 													],
 													"type": "string",
 													"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -186717,7 +186761,8 @@
 														"porygon",
 														"rhyhorn",
 														"scizor",
-														"smeargle"
+														"smeargle",
+														"umbreon"
 													],
 													"type": "string",
 													"description": "The template to use for the resume. Determines the overall design and appearance of the resume."
@@ -192638,7 +192683,8 @@
 									"porygon",
 									"rhyhorn",
 									"scizor",
-									"smeargle"
+									"smeargle",
+									"umbreon"
 								]
 							},
 							"layout": {

@@ -60,3 +60,15 @@ it("filters by style tags as well as template names", () => {
 	expect(screen.getByRole("button", { name: "Preview Persian" })).toBeTruthy();
 	expect(screen.queryByRole("button", { name: "Preview Onyx" })).toBeNull();
 });
+
+it.each([
+	["de-DE", "Kopfzeile über die gesamte Breite"],
+	["en-US", "Full-width header"],
+	["fr-FR", "Full-width header"],
+])("shows the Umbreon description in %s", (locale, description) => {
+	i18n.loadAndActivate({ locale, messages: {} });
+	mount();
+	fireEvent.change(screen.getByRole("searchbox", { name: "Filter templates" }), { target: { value: description } });
+	fireEvent.click(screen.getByRole("button", { name: "Preview Umbreon" }));
+	expect(screen.getByText(description, { exact: false })).toBeTruthy();
+});

@@ -40,7 +40,7 @@ Fireworks, Cerebras, Perplexity, Ollama.
 
 Template names are proper nouns and are never translated: Azurill, Bronzor, Chikorita, Ditgar,
 Ditto, Gengar, Glalie, Kakuna, Lapras, Leafish, Meowth, Onyx, Pikachu, Porygon, Rhyhorn, Scizor,
-Smeargle.
+Smeargle, Umbreon.
 
 ## The document
 

@@ -4,6 +4,7 @@ import type { Locale } from "@reactive-resume/utils/locale";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 import { sampleResumeData } from "@reactive-resume/schema/resume/sample";
 import { EMPTY_SEMANTIC_CSS_SOURCE } from "@reactive-resume/schema/resume/stylesheet";
+import { applyNewResumeTemplate } from "@reactive-resume/schema/resume/template-defaults";
 
 const LETTER_LOCALES: ReadonlySet<string> = new Set(["en-US", "en-CA", "es-MX", "fr-CA"]);
 
@@ -38,7 +39,7 @@ export function createResumeData(options: CreateResumeDataOptions): ResumeData {
 		// Where Letter is the paper people print on.
 		if (options.locale && LETTER_LOCALES.has(options.locale)) data.metadata.page.format = "letter";
 	}
-	if (options.template) data.metadata.template = options.template;
+	if (options.template) applyNewResumeTemplate(data, options.template);
 	data.metadata.stylesheet = {
 		mode: "semantic",
 		source: { languageVersion: 1, text: EMPTY_SEMANTIC_CSS_SOURCE },

@@ -19,6 +19,7 @@ export const templateSchema = z.enum([
 	"rhyhorn",
 	"scizor",
 	"smeargle",
+	"umbreon",
 ]);
 
 export type Template = z.infer<typeof templateSchema>;
@@ -57,4 +58,5 @@ export const templateLayouts = {
 	rhyhorn: oneColumn,
 	scizor: oneColumn,
 	smeargle: oneColumn,
+	umbreon: { columns: 2, sidebarSide: "right", headerPlacement: "full-width", atsSafe: false },
 } as const satisfies Record<Template, TemplateLayout>;

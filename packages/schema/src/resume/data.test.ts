@@ -29,6 +29,11 @@ const customSectionFixture = (type: CustomSectionType, item: Record<string, unkn
 });
 
 describe("resumeDataSchema", () => {
+	it("opens resumes saved under Umbreon's original template ID", () => {
+		const data = { ...defaultResumeData, metadata: { ...defaultResumeData.metadata, template: "2mt" } };
+		expect(parseResumeData(data).metadata.template).toBe("umbreon");
+	});
+
 	it("rejects a renderer-unsafe custom section before PDF or DOCX dispatch", () => {
 		const rendererUnsafeSection = customSectionFixture("experience", representativeCustomSectionItemByType.summary);
 

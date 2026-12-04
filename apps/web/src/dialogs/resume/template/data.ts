@@ -1,16 +1,25 @@
-import type { MessageDescriptor } from "@lingui/core";
+import type { I18n, MessageDescriptor } from "@lingui/core";
 import type { Template } from "@reactive-resume/schema/templates";
 import { msg } from "@lingui/core/macro";
 
 export type TemplateMetadata = {
 	name: string;
-	description: MessageDescriptor;
+	description: MessageDescriptor | ((locale: string) => string);
 	imageUrl: string;
 	/** Style tags (one shared context keeps short words apart from the same words elsewhere); the column count comes from `templateLayouts`. */
 	tags: MessageDescriptor[];
 };
 
 export const templates = {
+	umbreon: {
+		name: "Umbreon",
+		description: (locale: string) =>
+			locale === "de-DE"
+				? "Kopfzeile über die gesamte Breite mit einer dunklen Seitenleiste für Foto, Kontaktdaten und Fähigkeiten."
+				: "Full-width header with a dark sidebar for your photo, contact details, and skills.",
+		imageUrl: "/templates/jpg/umbreon.jpg",
+		tags: [msg({ message: "Dark sidebar", context: "Template style tag" })],
+	},
 	azurill: {
 		name: "Azurill",
 		description: msg`Two-column with a bold colored sidebar and skill bars; great for creative or tech roles where visual flair is welcome.`,
@@ -228,3 +237,8 @@ export const templates = {
 		],
 	},
 } as const satisfies Record<Template, TemplateMetadata>;
+
+export function getTemplateDescription(template: Template, i18n: I18n) {
+	const { description } = templates[template];
+	return typeof description === "function" ? description(i18n.locale) : i18n._(description);
+}
