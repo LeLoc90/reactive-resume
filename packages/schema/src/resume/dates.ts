@@ -45,8 +45,8 @@ export type ResumeDates = z.infer<typeof resumeDatesSchema>;
 export const hasUnreadableDateText = (dates: ResumeDates | undefined): boolean =>
 	Boolean(dates?.raw?.trim()) && !dates?.start;
 
-/** How dates print: Mar 2022, March 2022, 03/2022 or 2022-03. */
-export const dateFormatSchema = z.enum(["short", "long", "numeric", "iso"]);
+/** How dates print: Mar 2022, March 2022, 03/2022, 2022-03 or 03.2022. */
+export const dateFormatSchema = z.enum(["short", "long", "numeric", "iso", "dotted"]);
 
 export type DateFormat = z.infer<typeof dateFormatSchema>;
 
@@ -152,7 +152,7 @@ export function readLegacyDates(text: string, options: { locale: string; single:
  * the way they were typed: month names long or short, numeric months, or ISO. Year-only dates don't vote.
  */
 export function inferDateFormat(texts: readonly string[], locale: string): DateFormat {
-	const votes: Record<DateFormat, number> = { short: 0, long: 0, numeric: 0, iso: 0 };
+	const votes: Record<DateFormat, number> = { short: 0, long: 0, numeric: 0, iso: 0, dotted: 0 };
 
 	for (const text of texts) {
 		// An expected end ("Sep 2023 – Expected May 2027") votes like any other end date.
@@ -160,7 +160,8 @@ export function inferDateFormat(texts: readonly string[], locale: string): DateF
 		const reading = readPeriod(unlabeled, locale) ?? { start: readSingleDate(unlabeled, locale) ?? undefined };
 		for (const endpoint of [reading.start, "end" in reading ? reading.end : undefined]) {
 			const style = endpoint?.style;
-			if (style === "short" || style === "long" || style === "numeric" || style === "iso") votes[style] += 1;
+			if (style === "short" || style === "long" || style === "numeric" || style === "iso" || style === "dotted")
+				votes[style] += 1;
 		}
 	}
 
@@ -282,20 +283,22 @@ function formatYear(yearText: string, locale: string) {
 }
 
 /**
- * One date in the chosen format: Mar 2022, March 2022, 03/2022 or 2022-03. Year-only dates print the year, in the
+ * One date in the chosen format: Mar 2022, March 2022, 03/2022, 2022-03 or 03.2022. Year-only dates print the year, in the
  * same digits as the month formats' years.
  */
 export function formatYearMonth(value: YearMonth, { locale, format = DEFAULT_DATE_FORMAT }: DateFormatOptions) {
 	const [yearText = "", monthText] = value.split("-");
 	if (!monthText) {
 		const year = Number(yearText);
-		if (!yearText || !Number.isInteger(year) || format === "iso" || format === "numeric") return yearText ?? value;
+		if (!yearText || !Number.isInteger(year) || format === "iso" || format === "numeric" || format === "dotted")
+			return yearText ?? value;
 		return formatYear(yearText, locale);
 	}
 
 	const month = Number(monthText);
 	if (format === "iso") return value;
 	if (format === "numeric") return `${monthText}/${yearText}`;
+	if (format === "dotted") return `${monthText}.${yearText}`;
 	return formatMonth(yearText, month, locale, format);
 }
 

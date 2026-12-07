@@ -6039,10 +6039,11 @@
 																"short",
 																"long",
 																"numeric",
-																"iso"
+																"iso",
+																"dotted"
 															],
 															"type": "string",
-															"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+															"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 														},
 														"hideLinkUnderline": {
 															"type": "boolean",
@@ -10639,10 +10640,11 @@
 																"short",
 																"long",
 																"numeric",
-																"iso"
+																"iso",
+																"dotted"
 															],
 															"type": "string",
-															"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+															"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 														},
 														"hideLinkUnderline": {
 															"type": "boolean",
@@ -42895,10 +42897,11 @@
 																				"short",
 																				"long",
 																				"numeric",
-																				"iso"
+																				"iso",
+																				"dotted"
 																			],
 																			"type": "string",
-																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																		},
 																		"hideLinkUnderline": {
 																			"type": "boolean",
@@ -50603,10 +50606,11 @@
 																					"short",
 																					"long",
 																					"numeric",
-																					"iso"
+																					"iso",
+																					"dotted"
 																				],
 																				"type": "string",
-																				"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																				"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																			},
 																			"hideLinkUnderline": {
 																				"type": "boolean",
@@ -51314,10 +51318,11 @@
 																					"short",
 																					"long",
 																					"numeric",
-																					"iso"
+																					"iso",
+																					"dotted"
 																				],
 																				"type": "string",
-																				"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																				"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																			},
 																			"hideLinkUnderline": {
 																				"type": "boolean",
@@ -70346,10 +70351,11 @@
 																					"short",
 																					"long",
 																					"numeric",
-																					"iso"
+																					"iso",
+																					"dotted"
 																				],
 																				"type": "string",
-																				"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																				"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																			},
 																			"hideLinkUnderline": {
 																				"type": "boolean",
@@ -71320,10 +71326,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -72177,10 +72184,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -73084,10 +73092,11 @@
 															"short",
 															"long",
 															"numeric",
-															"iso"
+															"iso",
+															"dotted"
 														],
 														"type": "string",
-														"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+														"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 													},
 													"hideLinkUnderline": {
 														"type": "boolean",
@@ -73582,10 +73591,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -74581,10 +74591,11 @@
 															"short",
 															"long",
 															"numeric",
-															"iso"
+															"iso",
+															"dotted"
 														],
 														"type": "string",
-														"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+														"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 													},
 													"hideLinkUnderline": {
 														"type": "boolean",
@@ -75079,10 +75090,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -75962,10 +75974,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -76837,10 +76850,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -77694,10 +77708,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -78436,10 +78451,11 @@
 																			"short",
 																			"long",
 																			"numeric",
-																			"iso"
+																			"iso",
+																			"dotted"
 																		],
 																		"type": "string",
-																		"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																		"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																	},
 																	"hideLinkUnderline": {
 																		"type": "boolean",
@@ -79132,10 +79148,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -80391,10 +80408,11 @@
 																				"short",
 																				"long",
 																				"numeric",
-																				"iso"
+																				"iso",
+																				"dotted"
 																			],
 																			"type": "string",
-																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																		},
 																		"hideLinkUnderline": {
 																			"type": "boolean",
@@ -81393,10 +81411,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -88444,10 +88463,11 @@
 																				"short",
 																				"long",
 																				"numeric",
-																				"iso"
+																				"iso",
+																				"dotted"
 																			],
 																			"type": "string",
-																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																		},
 																		"hideLinkUnderline": {
 																			"type": "boolean",
@@ -95377,10 +95397,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -101414,10 +101435,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -106099,10 +106121,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -111084,10 +111107,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -115976,10 +116000,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -120859,10 +120884,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -125530,10 +125556,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -130204,10 +130231,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -134928,10 +134956,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -140360,10 +140389,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -145174,10 +145204,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -147365,10 +147396,11 @@
 																			"short",
 																			"long",
 																			"numeric",
-																			"iso"
+																			"iso",
+																			"dotted"
 																		],
 																		"type": "string",
-																		"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																		"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																	},
 																	"hideLinkUnderline": {
 																		"type": "boolean",
@@ -153573,10 +153605,11 @@
 																				"short",
 																				"long",
 																				"numeric",
-																				"iso"
+																				"iso",
+																				"dotted"
 																			],
 																			"type": "string",
-																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																		},
 																		"hideLinkUnderline": {
 																			"type": "boolean",
@@ -158194,10 +158227,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -163519,10 +163553,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -164626,10 +164661,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -165474,10 +165510,11 @@
 																			"short",
 																			"long",
 																			"numeric",
-																			"iso"
+																			"iso",
+																			"dotted"
 																		],
 																		"type": "string",
-																		"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																		"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																	},
 																	"hideLinkUnderline": {
 																		"type": "boolean",
@@ -166170,10 +166207,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -167052,10 +167090,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -168122,10 +168161,11 @@
 																		"short",
 																		"long",
 																		"numeric",
-																		"iso"
+																		"iso",
+																		"dotted"
 																	],
 																	"type": "string",
-																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																	"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																},
 																"hideLinkUnderline": {
 																	"type": "boolean",
@@ -173153,10 +173193,11 @@
 																				"short",
 																				"long",
 																				"numeric",
-																				"iso"
+																				"iso",
+																				"dotted"
 																			],
 																			"type": "string",
-																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+																			"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 																		},
 																		"hideLinkUnderline": {
 																			"type": "boolean",
@@ -182312,10 +182353,11 @@
 																"short",
 																"long",
 																"numeric",
-																"iso"
+																"iso",
+																"dotted"
 															],
 															"type": "string",
-															"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+															"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 														},
 														"hideLinkUnderline": {
 															"type": "boolean",
@@ -186911,10 +186953,11 @@
 																"short",
 																"long",
 																"numeric",
-																"iso"
+																"iso",
+																"dotted"
 															],
 															"type": "string",
-															"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed."
+															"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed."
 														},
 														"hideLinkUnderline": {
 															"type": "boolean",
@@ -192833,13 +192876,14 @@
 										"description": "The locale of the page. Used for displaying pre-translated section headings, if not overridden."
 									},
 									"dateFormat": {
-										"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022) or 'iso' (2022-03). When missing, it's read from how the dates were typed.",
+										"description": "How dates print: 'short' (Mar 2022), 'long' (March 2022), 'numeric' (03/2022), 'iso' (2022-03) or 'dotted' (03.2022). When missing, it's read from how the dates were typed.",
 										"type": "string",
 										"enum": [
 											"short",
 											"long",
 											"numeric",
-											"iso"
+											"iso",
+											"dotted"
 										]
 									},
 									"hideLinkUnderline": {

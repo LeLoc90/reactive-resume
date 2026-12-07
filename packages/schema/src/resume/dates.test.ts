@@ -68,6 +68,7 @@ describe("inferDateFormat", () => {
 		expect(inferDateFormat(["March 2020 - Present", "January 2018 - February 2020"], "en-US")).toBe("long");
 		expect(inferDateFormat(["Mar 2020 - Present", "Sept 2019 - Dec 2019"], "en-US")).toBe("short");
 		expect(inferDateFormat(["03/2020 - 06/2021"], "en-US")).toBe("numeric");
+		expect(inferDateFormat(["03.2020 - 06.2021"], "de-DE")).toBe("dotted");
 		expect(inferDateFormat(["2020-03 - 2021-06"], "en-US")).toBe("iso");
 	});
 
@@ -139,6 +140,7 @@ describe("formatYearMonth", () => {
 		["long", "en-US", "March 2022"],
 		["numeric", "en-US", "03/2022"],
 		["iso", "en-US", "2022-03"],
+		["dotted", "de-DE", "03.2022"],
 	] as const)("prints 2022-03 as %s in %s", (format, locale, expected) => {
 		expect(formatYearMonth("2022-03", { locale, format })).toBe(expected);
 	});
@@ -146,6 +148,7 @@ describe("formatYearMonth", () => {
 	it.each([
 		["ar-SA", "short", "٢٠١٩"],
 		["ar-SA", "iso", "2019"],
+		["ar-SA", "dotted", "2019"],
 	] as const)("prints a year-only date in %s (%s) in its month dates' digits", (locale, format, expected) => {
 		expect(formatYearMonth("2019", { locale, format })).toBe(expected);
 	});
@@ -180,6 +183,7 @@ describe("formatEditableYearMonth", () => {
 	it.each([
 		["en-US", "short", "2022-03", "Mar 2022"],
 		["en-US", "numeric", "2022-03", "03/2022"],
+		["de-DE", "dotted", "2022-03", "03.2022"],
 		["en-US", "short", "2022", "2022"],
 	] as const)("keeps %s %s text that reads back as %s", (locale, format, value, text) => {
 		expect(formatEditableYearMonth(value, { locale, format })).toBe(text);
