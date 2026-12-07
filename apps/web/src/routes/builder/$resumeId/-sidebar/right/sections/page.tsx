@@ -18,6 +18,7 @@ const DATE_FORMATS = (): { value: DateFormat; label: string }[] => [
 	{ value: "long", label: t`March 2022` },
 	{ value: "numeric", label: "03/2022" },
 	{ value: "iso", label: "2022-03" },
+	{ value: "dotted", label: "03.2022" },
 ];
 
 export function PageSectionBuilder() {

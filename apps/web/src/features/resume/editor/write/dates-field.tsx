@@ -42,7 +42,7 @@ type MonthYearInputProps = DateSettings & {
 };
 
 /**
- * One date, typed the way people write it ("Mar 2022", "03/2022", "2022-03" or just "2022"). A readable value
+ * One date, typed the way people write it ("Mar 2022", "03/2022", "03.2022", "2022-03" or just "2022"). A readable value
  * saves as you type; on blur the field shows it in the resume's date format. While focused it shows text it can read
  * back, so editing a printed date in any locale saves.
  */

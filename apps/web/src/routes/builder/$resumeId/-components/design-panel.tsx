@@ -106,7 +106,7 @@ export function DesignPanel() {
 		"progress-bar": t`progress bar levels`,
 		icon: t`icon levels`,
 	}[metadata.design.level.type];
-	const dateLabel = { short: t`Mar 2022`, long: t`March 2022`, numeric: "03/2022", iso: "2022-03" }[
+	const dateLabel = { short: t`Mar 2022`, long: t`March 2022`, numeric: "03/2022", iso: "2022-03", dotted: "03.2022" }[
 		metadata.page.dateFormat ?? "short"
 	];
 	const summaries: Record<DesignCategory, string> = {

@@ -7,10 +7,10 @@ export type ParsedPeriod = {
 };
 
 /**
- * How an endpoint was written. "long" and "short" are month names ("March", "Mar"); "name" is a month whose
- * long and short names are the same ("May"). "season" and "day" lose or add precision, so they aren't exact.
+ * How an endpoint was written. "numeric" is "03/2022" and "dotted" is "03.2022". "long" and "short" are month names
+ * ("March", "Mar"); "name" is a month whose long and short names are the same ("May"). "season" and "day" lose or add precision, so they aren't exact.
  */
-export type EndpointStyle = "year" | "iso" | "numeric" | "long" | "short" | "name" | "season" | "day";
+export type EndpointStyle = "year" | "iso" | "numeric" | "dotted" | "long" | "short" | "name" | "season" | "day";
 
 export type EndpointReading = { endpoint: PeriodEndpoint; style: EndpointStyle };
 
@@ -164,8 +164,9 @@ function parseEndpoint(raw: string, { months, present }: Tokens): EndpointResult
 	const iso = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/.exec(value);
 	if (iso?.[1] && iso[2]) return read(toEndpoint(Number(iso[1]), Number(iso[2])), iso[3] ? "day" : "iso");
 
-	const monthYear = /^(\d{1,2})[/.](\d{4})$/.exec(value);
-	if (monthYear?.[1] && monthYear[2]) return read(toEndpoint(Number(monthYear[2]), Number(monthYear[1])), "numeric");
+	const monthYear = /^(\d{1,2})([/.])(\d{4})$/.exec(value);
+	if (monthYear?.[1] && monthYear[3])
+		return read(toEndpoint(Number(monthYear[3]), Number(monthYear[1])), monthYear[2] === "." ? "dotted" : "numeric");
 
 	const dayMonthYear = /^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$/.exec(value);
 	if (dayMonthYear?.[1] && dayMonthYear[2] && dayMonthYear[3]) {
