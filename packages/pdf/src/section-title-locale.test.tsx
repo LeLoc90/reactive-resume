@@ -33,4 +33,15 @@ describe("default PDF section title locale", () => {
 		expect(getResumeSectionTitle(data, "custom-summary", "")).toBe("Resumen");
 		expect(getResumeSectionTitle(data, "unknown", "Legacy label")).toBe("Legacy label");
 	});
+	it("names Umbreon's summary and projects after its reference design, unless the user titled them", () => {
+		const data = fixture("de-DE");
+		data.metadata.template = "umbreon";
+		expect(getResumeSectionTitle(data, "summary", "")).toBe("Persönliches Profil");
+		expect(getResumeSectionTitle(data, "projects", "")).toBe("Projekterfahrung");
+		expect(getResumeSectionTitle(data, "skills", "")).toBe("Fähigkeiten");
+		data.metadata.page.locale = "en-US";
+		expect(getResumeSectionTitle(data, "projects", "")).toBe("Project experience");
+		data.sections.projects.title = "Projekte";
+		expect(getResumeSectionTitle(data, "projects", "")).toBe("Projekte");
+	});
 });

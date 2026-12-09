@@ -14804,6 +14804,14 @@ msgstr "Per year"
 msgid "Persian"
 msgstr "Persian"
 
+#: src/features/resume/template-text.ts
+msgid "Personal details"
+msgstr "Personal details"
+
+#: src/features/resume/template-text.ts
+msgid "Personal profile"
+msgstr "Personal profile"
+
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15426,9 +15434,17 @@ msgstr "Progress bar"
 msgid "progress bar levels"
 msgstr "progress bar levels"
 
+#: src/features/resume/template-text.ts
+msgid "Project experience"
+msgstr "Project experience"
+
 #: src/libs/resume/section.tsx
 msgid "Projects"
 msgstr "Projects"
+
+#: src/features/resume/template-text.ts
+msgid "Projects on the following page"
+msgstr "Projects on the following page"
 
 #: src/features/homepage/hero.tsx
 msgid "Promoted to lead, 2021"

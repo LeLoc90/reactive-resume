@@ -1,5 +1,6 @@
 import type { ResumeData, SectionType } from "@reactive-resume/schema/resume/data";
 import sectionTitleCatalog from "./section-title-catalog.json";
+import { templateMessages } from "./templates/messages";
 
 // English headings by section id (builtin) or custom section type; the catalog translates them.
 const defaultEnglishTitles: Record<string, string> = {
@@ -34,8 +35,14 @@ export const getResumeSectionTitle = (data: ResumeData, sectionId: string, legac
 	if (!section) return legacyFallback ?? sectionId;
 	if (section.title.trim()) return section.title;
 
+	const locale = data.metadata.page.locale;
+	// Umbreon names these two after its reference design ("Persönliches Profil", "Projekterfahrung").
+	if (data.metadata.template === "umbreon" && (sectionId === "summary" || sectionId === "projects")) {
+		const messages = templateMessages(locale);
+		return sectionId === "summary" ? messages.umbreonSummaryTitle : messages.umbreonProjectsTitle;
+	}
+
 	const type = "type" in section ? section.type : sectionId;
 	const english = defaultEnglishTitles[type] ?? type;
-	const locale = data.metadata.page.locale;
 	return (Object.hasOwn(catalogs, locale) ? catalogs[locale]?.[english] : undefined) ?? english;
 };

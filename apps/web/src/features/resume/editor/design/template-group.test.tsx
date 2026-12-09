@@ -62,9 +62,9 @@ it("filters by style tags as well as template names", () => {
 });
 
 it.each([
-	["de-DE", "Kopfzeile über die gesamte Breite"],
-	["en-US", "Full-width header"],
-	["fr-FR", "Full-width header"],
+	["de-DE", "Farbiges Banner"],
+	["en-US", "Colored banner"],
+	["fr-FR", "Colored banner"],
 ])("shows the Umbreon description in %s", (locale, description) => {
 	i18n.loadAndActivate({ locale, messages: {} });
 	mount();

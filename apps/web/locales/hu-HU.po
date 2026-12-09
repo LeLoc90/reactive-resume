@@ -14804,6 +14804,14 @@ msgstr "Évente"
 msgid "Persian"
 msgstr "perzsa"
 
+#: src/features/resume/template-text.ts
+msgid "Personal details"
+msgstr ""
+
+#: src/features/resume/template-text.ts
+msgid "Personal profile"
+msgstr ""
+
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15426,9 +15434,17 @@ msgstr "Folyamatjelző sáv"
 msgid "progress bar levels"
 msgstr "folyamatjelzős szintek"
 
+#: src/features/resume/template-text.ts
+msgid "Project experience"
+msgstr ""
+
 #: src/libs/resume/section.tsx
 msgid "Projects"
 msgstr "Projektek"
+
+#: src/features/resume/template-text.ts
+msgid "Projects on the following page"
+msgstr ""
 
 #: src/features/homepage/hero.tsx
 msgid "Promoted to lead, 2021"

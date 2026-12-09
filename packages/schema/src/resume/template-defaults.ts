@@ -11,25 +11,35 @@ export function applyNewResumeTemplate(data: ResumeData, template: Template) {
 	}
 	if (template !== "umbreon") return;
 
+	// Profile and skills lead the first page, as in the reference design; projects get pages of their own.
 	metadata.layout.pages = [
 		{
 			fullWidth: false,
-			main: ["summary", "experience", "education", "volunteer", "publications", "references"],
-			sidebar: ["skills", "languages", "profiles", "certifications", "awards", "interests"],
+			main: ["summary", "skills", "experience", "education", "volunteer", "publications", "references"],
+			sidebar: ["languages", "profiles", "certifications", "awards", "interests"],
 		},
 		{ fullWidth: true, main: ["projects"], sidebar: [] },
 	];
-	metadata.layout.sidebarWidth = 33;
+	metadata.layout.sidebarWidth = 35;
 	metadata.page.hideSectionIcons = false;
-	metadata.design.colors.primary = "rgba(169, 21, 45, 1)";
+	metadata.page.marginX = 24;
+	metadata.page.marginY = 24;
+	metadata.design.colors.primary = "rgba(205, 20, 50, 1)";
+	metadata.design.colors.text = "rgba(51, 51, 51, 1)";
 	metadata.design.level.type = "hidden";
-	metadata.typography.heading.fontFamily = "Arimo";
+	metadata.typography.heading.fontFamily = "Roboto";
 	metadata.typography.heading.fontWeights = ["700"];
-	metadata.typography.body.fontFamily = "Arimo";
-	metadata.typography.body.fontWeights = ["400", "700"];
+	metadata.typography.heading.fontSize = 14;
+	metadata.typography.body.fontFamily = "Roboto";
+	metadata.typography.body.fontWeights = ["400", "500", "700"];
+	metadata.typography.body.fontSize = 11;
+	metadata.typography.body.lineHeight = 1.35;
+	data.picture.size = 140;
 	data.picture.borderRadius = data.picture.size / 2;
 	data.summary.icon = "user-circle";
 	data.sections.skills.icon = "code-block";
+	// Skill names in one column, their keywords beside them.
+	data.sections.skills.layout = "inline";
 	data.sections.projects.icon = "folder-simple";
 }
 

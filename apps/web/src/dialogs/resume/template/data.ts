@@ -15,8 +15,8 @@ export const templates = {
 		name: "Umbreon",
 		description: (locale: string) =>
 			locale === "de-DE"
-				? "Kopfzeile über die gesamte Breite mit einer dunklen Seitenleiste für Foto, Kontaktdaten und Fähigkeiten."
-				: "Full-width header with a dark sidebar for your photo, contact details, and skills.",
+				? "Farbiges Banner, Profil und Fähigkeiten vorn, dunkle Seitenleiste für Foto und Kontaktdaten, Projekte auf eigenen Seiten."
+				: "Colored banner, profile and skills up front, a dark sidebar for your photo and contact details, and projects on pages of their own.",
 		imageUrl: "/templates/jpg/umbreon.jpg",
 		tags: [msg({ message: "Dark sidebar", context: "Template style tag" })],
 	},

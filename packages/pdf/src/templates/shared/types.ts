@@ -53,6 +53,8 @@ export type TemplateStyleSlots = {
 	small?: TemplateStyleSlot;
 	bold?: TemplateStyleSlot;
 	richParagraph?: TemplateStyleSlot;
+	/** Headings (`h1`–`h6`) inside rich text. Unset, they keep the plain bold of the tag. */
+	richHeading?: TemplateStyleSlot;
 	richListItemRow?: TemplateStyleSlot;
 	richListItemMarker?: TemplateStyleSlot;
 	richListItemContent?: TemplateStyleSlot;
