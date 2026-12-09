@@ -139,7 +139,7 @@ export function UmbreonPage({ page, pageSize, pageMinHeightStyle, showHeader, pa
 type UmbreonStyles = ReturnType<typeof useUmbreonTemplate>["styles"];
 
 function HeaderDetails({ styles, fullWidth }: { styles: UmbreonStyles; fullWidth: boolean }) {
-	const { basics, picture, metadata } = useRender();
+	const { basics, picture } = useRender();
 	const hasPicture = hasTemplatePicture(picture);
 	const hasContacts = hasContactDetails(basics);
 	if (!hasPicture && !hasContacts) return null;
@@ -158,26 +158,17 @@ function HeaderDetails({ styles, fullWidth }: { styles: UmbreonStyles; fullWidth
 					<SemanticHeaderPicture src={picture.url} style={styles.picture} />
 				</View>
 			)}
+			{/* No "Personal details" label above the contacts: the PDF importer would read it as part of the headline. */}
 			{hasContacts && (
-				<View style={fullWidth ? styles.inlineContacts : styles.personalDetails}>
-					{!fullWidth && (
-						// The rule sits on a box around the text: Forme stretches a bordered text over continued sidebars.
-						<View style={styles.sidebarHeading}>
-							<Heading bindSemanticNode={false} style={styles.sidebarHeadingText}>
-								{templateMessages(metadata.page.locale).umbreonPersonalDetails}
-							</Heading>
-						</View>
-					)}
-					<SemanticContactListView style={fullWidth ? styles.inlineContacts : styles.contacts}>
-						<EmailContactItem email={basics.email} {...contactProps} />
-						<PhoneContactItem phone={basics.phone} {...contactProps} />
-						<LocationContactItem location={basics.location} {...contactProps} />
-						<WebsiteContactItem website={basics.website} {...contactProps} />
-						{basics.customFields.map((field) => (
-							<CustomFieldContactItem key={field.id} field={field} {...contactProps} />
-						))}
-					</SemanticContactListView>
-				</View>
+				<SemanticContactListView style={fullWidth ? styles.inlineContacts : styles.contacts}>
+					<EmailContactItem email={basics.email} {...contactProps} />
+					<PhoneContactItem phone={basics.phone} {...contactProps} />
+					<LocationContactItem location={basics.location} {...contactProps} />
+					<WebsiteContactItem website={basics.website} {...contactProps} />
+					{basics.customFields.map((field) => (
+						<CustomFieldContactItem key={field.id} field={field} {...contactProps} />
+					))}
+				</SemanticContactListView>
 			)}
 		</SemanticTemplatePartView>
 	);
@@ -283,17 +274,6 @@ function useUmbreonTemplate(projectPage: boolean) {
 			name: { color: bannerText, fontSize: nameFontSize, lineHeight: headerNameLineHeight },
 			headline: { color: bannerText, fontSize: body.fontSize * 1.15 },
 			sidebarText: sidebarTextStyle,
-			sidebarHeading: {
-				borderBottomWidth: ruleWidth,
-				borderBottomColor: sidebarForeground,
-				paddingTop: sidebarHeading.paddingTop,
-				paddingBottom: sidebarHeading.paddingBottom,
-			},
-			sidebarHeadingText: {
-				color: sidebarForeground,
-				fontWeight: sidebarHeading.fontWeight,
-				fontSize: sidebarHeading.fontSize,
-			},
 			columns: { flexDirection: r.columns },
 			main: {
 				rowGap: metrics.sectionGap,
@@ -315,7 +295,6 @@ function useUmbreonTemplate(projectPage: boolean) {
 			details: { rowGap: rem * 1.5 },
 			portrait: { alignItems: "center" },
 			picture: { ...base.picture, maxWidth: "100%" },
-			personalDetails: { rowGap: rem * 0.75 },
 			inlineDetails: { flexDirection: r.row, alignItems: "center", columnGap: metrics.columnGap },
 			contacts: { rowGap: metrics.gapY(0.35) },
 			inlineContacts: {

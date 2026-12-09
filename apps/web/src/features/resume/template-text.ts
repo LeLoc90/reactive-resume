@@ -6,5 +6,4 @@ import { msg } from "@lingui/core/macro";
 // Keep both lists in step: the generator fails when one of these is missing from the catalog.
 msg`Personal profile`;
 msg`Project experience`;
-msg`Personal details`;
 msg`Projects on the following page`;
