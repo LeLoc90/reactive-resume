@@ -14,6 +14,7 @@ type CreateRichTextStylesheetOptions = {
 	hideLinkUnderline?: boolean;
 	linkStyle?: StyleInput;
 	richParagraphStyle?: StyleInput;
+	richHeadingStyle?: StyleInput;
 	richParagraphRuleStyle?: StyleInput;
 	richListRuleStyle?: StyleInput;
 	richBoldRuleStyle?: StyleInput;
@@ -26,6 +27,8 @@ const richMarkStyle = {
 	backgroundColor: "#ffff00",
 } satisfies Style;
 
+const headingTags = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
+
 const emptyProseSpacing: RichTextProseSpacing = {
 	paragraph: {},
 	listItem: {},
@@ -36,6 +39,7 @@ export const createRichTextStylesheet = ({
 	hideLinkUnderline,
 	linkStyle,
 	richParagraphStyle,
+	richHeadingStyle,
 	richParagraphRuleStyle,
 	richListRuleStyle,
 	richBoldRuleStyle,
@@ -53,4 +57,10 @@ export const createRichTextStylesheet = ({
 	a: mergeStyles(linkStyle, richLinkRuleStyle, safeTextStyle, {
 		textDecoration: hideLinkUnderline ? "none" : "underline",
 	}),
+	// Only a template that styles headings adds rules for them, so the others keep the tag's plain bold.
+	...(richHeadingStyle === undefined
+		? {}
+		: Object.fromEntries(
+				headingTags.map((tag) => [tag, mergeStyles({ fontWeight: "bold" }, richHeadingStyle, safeTextStyle)]),
+			)),
 });

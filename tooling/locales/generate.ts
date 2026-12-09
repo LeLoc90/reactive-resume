@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { AUTH_EMAIL_SOURCE_MESSAGES } from "@reactive-resume/email/templates/auth-messages";
+import { TEMPLATE_SOURCE_MESSAGES } from "@reactive-resume/pdf/template-messages";
 import { WEB_PAGE_SOURCE_MESSAGES } from "@reactive-resume/pdf/web-page-messages";
 import {
 	generateExpectedLabels,
@@ -38,6 +39,16 @@ delete webPage["en-US"];
 const webPageOutput = new URL("../../packages/pdf/src/html/web-page-catalog.json", import.meta.url);
 await writeFile(webPageOutput, `${JSON.stringify(webPage, null, "\t")}\n`);
 console.log(`Updated the web page's interface text for ${Object.keys(webPage).length} locales.`);
+
+const templateText = Object.fromEntries(
+	// Templates fall back to their English source string by string, so only locales that translate any of it are kept.
+	Object.entries(await generateMessageCatalog(catalogs, TEMPLATE_SOURCE_MESSAGES)).filter(([, messages]) =>
+		Object.entries(messages).some(([english, translation]) => translation !== english),
+	),
+);
+const templateTextOutput = new URL("../../packages/pdf/src/templates/template-catalog.json", import.meta.url);
+await writeFile(templateTextOutput, `${JSON.stringify(templateText, null, "\t")}\n`);
+console.log(`Updated the templates' own text for ${Object.keys(templateText).length} locales.`);
 
 const authEmails = await generateMessageCatalog(catalogs, AUTH_EMAIL_SOURCE_MESSAGES);
 // English needs no catalog: the emails fall back to their source strings.

@@ -95,6 +95,7 @@ export const RichText = ({ children, semanticField }: RichTextProps) => {
 	const boldStyle = useTemplateStyle("bold");
 	const linkStyle = useTemplateStyle("link");
 	const richParagraphStyle = useTemplateStyle("richParagraph");
+	const richHeadingStyle = useTemplateStyle("richHeading");
 	const richListItemRowStyle = useTemplateStyle("richListItemRow");
 	const richListItemMarkerStyle = useTemplateStyle("richListItemMarker");
 	const richListItemContentStyle = useTemplateStyle("richListItemContent");
@@ -375,6 +376,7 @@ export const RichText = ({ children, semanticField }: RichTextProps) => {
 				hideLinkUnderline: metadata.page.hideLinkUnderline,
 				linkStyle,
 				richParagraphStyle,
+				...(richHeadingStyle === undefined ? {} : { richHeadingStyle }),
 				proseSpacing,
 			})}
 		>

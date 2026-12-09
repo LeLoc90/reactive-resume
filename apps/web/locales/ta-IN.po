@@ -14804,6 +14804,14 @@ msgstr "ஒரு ஆண்டிற்கு"
 msgid "Persian"
 msgstr "பேர்ஷியன்"
 
+#: src/features/resume/template-text.ts
+msgid "Personal details"
+msgstr ""
+
+#: src/features/resume/template-text.ts
+msgid "Personal profile"
+msgstr ""
+
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15426,9 +15434,17 @@ msgstr "முன்னேற்றப் பட்டை"
 msgid "progress bar levels"
 msgstr "முன்னேற்றப் பட்டை நிலைகள்"
 
+#: src/features/resume/template-text.ts
+msgid "Project experience"
+msgstr ""
+
 #: src/libs/resume/section.tsx
 msgid "Projects"
 msgstr "திட்டங்கள்"
+
+#: src/features/resume/template-text.ts
+msgid "Projects on the following page"
+msgstr ""
 
 #: src/features/homepage/hero.tsx
 msgid "Promoted to lead, 2021"
