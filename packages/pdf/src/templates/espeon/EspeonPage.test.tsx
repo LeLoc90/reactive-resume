@@ -60,25 +60,34 @@ describe("Espeon", () => {
 		}
 	});
 
-	it("starts a page without the letterhead 18pt lower, under the large corner triangle alone", async () => {
-		const data = makeResume();
-		const first = data.metadata.layout.pages[0];
-		if (!first) throw Error("Missing first page");
-		first.main = first.main.filter((section) => section !== "projects");
-		data.metadata.layout.pages.push({ fullWidth: true, main: ["projects"], sidebar: [] });
-		const { layout } = await renderResume(forme, { data, template: data.metadata.template });
-		const [letterhead, later] = layout.pages;
-		if (!letterhead || !later) throw Error("Expected two pages");
-
-		expect(later.contentY - letterhead.contentY).toBeCloseTo(18, 1);
-		// The letterhead adds the small triangle and its rule to the corner every page carries.
-		const cornerMarks = (page: typeof later) =>
+	it("draws the corner marks on the letterhead page only", async () => {
+		type LaidOutPage = Awaited<ReturnType<typeof renderResume>>["layout"]["pages"][number];
+		const cornerMarks = (page: LaidOutPage) =>
 			page.elements.flatMap(function marks(element): unknown[] {
 				const own = element.kind === "Svg" && Math.round(element.width) === 184 ? [element] : [];
 				return [...own, ...element.children.flatMap(marks)];
 			}).length;
-		expect(cornerMarks(letterhead)).toBe(2);
-		expect(cornerMarks(later)).toBe(1);
+
+		// A page the content flows onto shares the letterhead page's style, so only an absent mark keeps its heading clear.
+		const overflowing = structuredClone(sampleResumeData);
+		applyNewResumeTemplate(overflowing, "espeon");
+		const flowed = await renderResume(forme, { data: overflowing, template: overflowing.metadata.template });
+		expect(overflowing.metadata.layout.pages).toHaveLength(1);
+		const [letterhead, continuation] = flowed.layout.pages;
+		if (!letterhead || !continuation) throw Error("Expected the content to flow onto a second page");
+		expect(cornerMarks(letterhead)).toBe(1);
+		expect(cornerMarks(continuation)).toBe(0);
+
+		// A later layout page starts at the same height as a continuation page.
+		const split = makeResume();
+		const first = split.metadata.layout.pages[0];
+		if (!first) throw Error("Missing first page");
+		first.main = first.main.filter((section) => section !== "projects");
+		split.metadata.layout.pages.push({ fullWidth: true, main: ["projects"], sidebar: [] });
+		const [, later] = (await renderResume(forme, { data: split, template: split.metadata.template })).layout.pages;
+		if (!later) throw Error("Expected two pages");
+		expect(cornerMarks(later)).toBe(0);
+		expect(later.contentY).toBeCloseTo(continuation.contentY, 1);
 	});
 
 	it("keeps an empty Projects section available in the layout editor", async () => {
@@ -88,6 +97,47 @@ describe("Espeon", () => {
 
 		expect(layout.pages).toHaveLength(1);
 		expect(data.metadata.layout.pages[0]?.main).toContain("projects");
+	});
+
+	it("sets projects apart: a one-line period, a larger name on the date's baseline and a wider gap", async () => {
+		const data = makeResume();
+		const project = data.sections.projects.items[0];
+		if (!project) throw Error("Missing sample project");
+		data.sections.projects.items = ["Alpha", "Bravo"].map((name) => ({
+			...project,
+			id: `project-${name}`,
+			name,
+			period: "12.2025 – 11.2026",
+			description: `<p>${name} detail.</p><ul><li><p>${name} point.</p></li></ul>`,
+		}));
+		const first = data.metadata.layout.pages[0];
+		if (!first) throw Error("Missing first page");
+		first.main = ["projects", ...first.main.filter((section) => section !== "projects")];
+		const { pdf } = await renderResume(forme, { data, template: data.metadata.template });
+		const task = getDocument({ data: pdf });
+		try {
+			const content = await (await (await task.promise).getPage(1)).getTextContent();
+			const item = (text: string) => {
+				const found = content.items.find((entry) => "str" in entry && entry.str === text);
+				if (!found || !("str" in found)) throw Error(`Missing PDF text: ${text}`);
+				return found;
+			};
+			const { fontSize } = data.metadata.typography.body;
+
+			expect(item("12.2025 – 11.2026").str).toBe("12.2025 – 11.2026");
+			expect(item("Alpha").transform[0]).toBeCloseTo(fontSize + 1, 1);
+			expect(item("Alpha").transform[5]).toBeCloseTo(item("12.2025 – 11.2026").transform[5], 1);
+			// A bullet starts at the same edge as a plain paragraph.
+			const bullet = content.items.find((entry) => "str" in entry && entry.str.trim() === "•");
+			if (!bullet || !("str" in bullet)) throw Error("Missing list bullet");
+			expect(Math.abs(bullet.transform[4] - item("Alpha detail.").transform[4])).toBeLessThan(1.5);
+			// The name sits on the line above its detail; the next project starts further below the detail than that.
+			const y = (text: string) => item(text).transform[5];
+			const withinProject = y("Alpha") - y("Alpha detail.");
+			expect(y("Alpha point.") - y("Bravo") - withinProject).toBeGreaterThan(data.metadata.page.gapY * 2);
+		} finally {
+			await task.destroy();
+		}
 	});
 
 	it("moves a project to the next page when it cannot fit in the remaining space", async () => {
