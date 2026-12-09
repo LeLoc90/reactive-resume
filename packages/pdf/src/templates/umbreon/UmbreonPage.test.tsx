@@ -64,7 +64,7 @@ describe("umbreon", () => {
 		expect(first).toContain(compact(data.sections.skills.items[0]?.name ?? ""));
 		expect(resume).toContain(compact(data.sections.experience.items[0]?.company ?? ""));
 		expect(first).toContain("Personalprofile");
-		expect(first).toContain("Personaldetails");
+		expect(first).not.toContain("Personaldetails");
 		expect(resume).toContain("Projectsonthefollowingpage");
 		expect(resume).not.toContain(compact(data.sections.projects.items[0]?.name ?? ""));
 		// The page's banner replaces the section heading: the title prints once.
@@ -77,7 +77,7 @@ describe("umbreon", () => {
 		const pages = (await renderPageTexts(makeResume("de-DE"))).map(compact);
 
 		expect(pages[0]).toContain("PersönlichesProfil");
-		expect(pages[0]).toContain("PersönlicheDaten");
+		expect(pages[0]).not.toContain("PersönlicheDaten");
 		expect(pages.slice(0, -1).join("")).toContain("ProjekteaufFolgeseite");
 		expect(pages.at(-1)).toContain("Projekterfahrung");
 	});

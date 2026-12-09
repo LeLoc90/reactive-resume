@@ -8,8 +8,6 @@ const ENGLISH = {
 	// Umbreon's default summary and projects headings, after its reference design.
 	umbreonSummaryTitle: "Personal profile",
 	umbreonProjectsTitle: "Project experience",
-	// Umbreon's heading over the photo and contact details in its sidebar.
-	umbreonPersonalDetails: "Personal details",
 	// Umbreon's closing line on the first page when projects follow on pages of their own.
 	umbreonProjectsFollow: "Projects on the following page",
 };

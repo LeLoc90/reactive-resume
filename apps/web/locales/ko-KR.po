@@ -14805,10 +14805,6 @@ msgid "Persian"
 msgstr "페르시아어"
 
 #: src/features/resume/template-text.ts
-msgid "Personal details"
-msgstr ""
-
-#: src/features/resume/template-text.ts
 msgid "Personal profile"
 msgstr ""
 
