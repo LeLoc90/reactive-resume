@@ -16,12 +16,20 @@ import { espeonContactIcons } from "./contact-icons";
 
 const startCorner = { position: "absolute", left: 0, top: 0, width: 184, height: 150 } satisfies Style;
 const endCorner = { position: "absolute", right: 0, top: 0, width: 23, height: 141 } satisfies Style;
-const letterheadRule = '<path fill="none" stroke="#D2D2D2" stroke-width="2" d="M37 56V20h145v6"/>';
+const startCornerViewBox = `0 0 ${startCorner.width} ${startCorner.height}`;
+// Every page carries the large triangle. The small one beneath it and the letterhead rule belong to the first page:
+// drawn inside the letterhead, they print once, where repeated corner marks would cover a later page's first heading.
+// The letterhead repeats the large triangle over its rule, which passes under it.
+const pageMark = (color: string) => `<path fill="${color}" d="M0 0h38v38Z"/>`;
+const letterheadMarks = (color: string) =>
+	`<path fill="none" stroke="#D2D2D2" stroke-width="2" d="M37 56V20h145v6"/><path fill="${color}" d="M0 0h38v38ZM21 31l24 25H21Z"/>`;
 const markerColor = "#666666";
 // PDF coordinates are in points. At 96 dpi, 8 px is 6 pt, 4 px is 3 pt and 32 px is 24 pt.
 const headingInset = 6;
 const contentInset = headingInset + 3;
 const headerSectionGap = 24;
+// Pages without the letterhead start 18pt (24px) lower, so the corner marks don't cover their first heading.
+const laterPageOffset = 18;
 
 export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pageNumber }: TemplatePageProps) {
 	const data = useRender();
@@ -35,14 +43,18 @@ export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pag
 	const spaceAfterHeader = showHeader && hasSections ? styles.afterLetterhead : undefined;
 
 	return (
-		<Page {...pageProps} size={size ?? pageSize} style={composeStyles(styles.page, pageMinHeightStyle, style)}>
+		<Page
+			{...pageProps}
+			size={size ?? pageSize}
+			style={composeStyles(styles.page, showHeader ? undefined : styles.laterPage, pageMinHeightStyle, style)}
+		>
 			<TemplateProvider pageNodeKey={pageNodeKey} styles={styles} colors={colors}>
 				<View fixed style={startCorner}>
 					<Svg
 						width={startCorner.width}
 						height={startCorner.height}
-						viewBox="0 0 184 150"
-						content={`${showHeader ? letterheadRule : ""}<path fill="${colors.primary}" d="M0 0h38v38ZM21 31l24 25H21Z"/>`}
+						viewBox={startCornerViewBox}
+						content={pageMark(colors.primary)}
 					/>
 				</View>
 				<View fixed style={endCorner}>
@@ -58,9 +70,19 @@ export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pag
 						phoneIcon="device-mobile"
 						locationBadge
 						decoration={
-							<View
-								style={composeStyles(styles.letterheadFrame, summaryStartsMain ? styles.frameToSummary : undefined)}
-							/>
+							<>
+								<View style={styles.letterheadCorner}>
+									<Svg
+										width={startCorner.width}
+										height={startCorner.height}
+										viewBox={startCornerViewBox}
+										content={letterheadMarks(colors.primary)}
+									/>
+								</View>
+								<View
+									style={composeStyles(styles.letterheadFrame, summaryStartsMain ? styles.frameToSummary : undefined)}
+								/>
+							</>
 						}
 						styles={{
 							...styles.letterhead,
@@ -118,9 +140,16 @@ function useEspeonTemplate() {
 				paddingVertical: metrics.page.paddingVertical,
 				rowGap: sectionGap,
 			},
+			laterPage: { paddingTop: metrics.page.paddingVertical + laterPageOffset },
 			sectionGroup: { rowGap: sectionGap },
 			summaryInset: startPadding(inset - contentInset),
 			afterLetterhead: { marginBottom: Math.max(0, headerSectionGap - sectionGap) },
+			// The letterhead sits inside the page padding; this places its corner marks on the page's corner.
+			letterheadCorner: {
+				...startCorner,
+				left: -metrics.page.paddingHorizontal,
+				top: -metrics.page.paddingVertical,
+			},
 			letterheadFrame: {
 				position: "absolute",
 				left: 36 - metrics.page.paddingHorizontal,
@@ -169,7 +198,7 @@ function useEspeonTemplate() {
 				lineHeight: headerNameLineHeight,
 				textTransform: "uppercase",
 			},
-			headline: { fontSize: metadata.typography.body.fontSize * 1.6, fontWeight: 700 },
+			headline: { fontSize: metadata.typography.body.fontSize * 1.4, fontWeight: 700 },
 			contactList: {
 				flexDirection: r.row,
 				flexWrap: "wrap",
