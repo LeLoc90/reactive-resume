@@ -60,6 +60,27 @@ describe("Espeon", () => {
 		}
 	});
 
+	it("starts a page without the letterhead 18pt lower, under the large corner triangle alone", async () => {
+		const data = makeResume();
+		const first = data.metadata.layout.pages[0];
+		if (!first) throw Error("Missing first page");
+		first.main = first.main.filter((section) => section !== "projects");
+		data.metadata.layout.pages.push({ fullWidth: true, main: ["projects"], sidebar: [] });
+		const { layout } = await renderResume(forme, { data, template: data.metadata.template });
+		const [letterhead, later] = layout.pages;
+		if (!letterhead || !later) throw Error("Expected two pages");
+
+		expect(later.contentY - letterhead.contentY).toBeCloseTo(18, 1);
+		// The letterhead adds the small triangle and its rule to the corner every page carries.
+		const cornerMarks = (page: typeof later) =>
+			page.elements.flatMap(function marks(element): unknown[] {
+				const own = element.kind === "Svg" && Math.round(element.width) === 184 ? [element] : [];
+				return [...own, ...element.children.flatMap(marks)];
+			}).length;
+		expect(cornerMarks(letterhead)).toBe(2);
+		expect(cornerMarks(later)).toBe(1);
+	});
+
 	it("keeps an empty Projects section available in the layout editor", async () => {
 		const data = makeResume();
 		data.sections.projects.items = [];
