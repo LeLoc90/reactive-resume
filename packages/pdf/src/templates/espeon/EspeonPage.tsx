@@ -17,10 +17,9 @@ import { espeonContactIcons } from "./contact-icons";
 const startCorner = { position: "absolute", left: 0, top: 0, width: 184, height: 150 } satisfies Style;
 const endCorner = { position: "absolute", right: 0, top: 0, width: 23, height: 141 } satisfies Style;
 const startCornerViewBox = `0 0 ${startCorner.width} ${startCorner.height}`;
-// Every page carries the large triangle. The small one beneath it and the letterhead rule belong to the first page:
-// drawn inside the letterhead, they print once, where repeated corner marks would cover a later page's first heading.
-// The letterhead repeats the large triangle over its rule, which passes under it.
-const pageMark = (color: string) => `<path fill="${color}" d="M0 0h38v38Z"/>`;
+// The corner marks and the letterhead rule belong to the first page. Drawn inside the letterhead, they print once:
+// marks repeated on every page would cover the first heading of a page the content flows onto, and the engine can't
+// give such a page its own top padding. The large triangle is painted over the rule, which passes under it.
 const letterheadMarks = (color: string) =>
 	`<path fill="none" stroke="#D2D2D2" stroke-width="2" d="M37 56V20h145v6"/><path fill="${color}" d="M0 0h38v38ZM21 31l24 25H21Z"/>`;
 const markerColor = "#666666";
@@ -28,8 +27,6 @@ const markerColor = "#666666";
 const headingInset = 6;
 const contentInset = headingInset + 3;
 const headerSectionGap = 24;
-// Pages without the letterhead start 18pt (24px) lower, so the corner marks don't cover their first heading.
-const laterPageOffset = 18;
 
 export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pageNumber }: TemplatePageProps) {
 	const data = useRender();
@@ -43,20 +40,8 @@ export function EspeonPage({ page, pageSize, pageMinHeightStyle, showHeader, pag
 	const spaceAfterHeader = showHeader && hasSections ? styles.afterLetterhead : undefined;
 
 	return (
-		<Page
-			{...pageProps}
-			size={size ?? pageSize}
-			style={composeStyles(styles.page, showHeader ? undefined : styles.laterPage, pageMinHeightStyle, style)}
-		>
+		<Page {...pageProps} size={size ?? pageSize} style={composeStyles(styles.page, pageMinHeightStyle, style)}>
 			<TemplateProvider pageNodeKey={pageNodeKey} styles={styles} colors={colors}>
-				<View fixed style={startCorner}>
-					<Svg
-						width={startCorner.width}
-						height={startCorner.height}
-						viewBox={startCornerViewBox}
-						content={pageMark(colors.primary)}
-					/>
-				</View>
 				<View fixed style={endCorner}>
 					<Svg
 						width={endCorner.width}
@@ -140,7 +125,6 @@ function useEspeonTemplate() {
 				paddingVertical: metrics.page.paddingVertical,
 				rowGap: sectionGap,
 			},
-			laterPage: { paddingTop: metrics.page.paddingVertical + laterPageOffset },
 			sectionGroup: { rowGap: sectionGap },
 			summaryInset: startPadding(inset - contentInset),
 			afterLetterhead: { marginBottom: Math.max(0, headerSectionGap - sectionGap) },
@@ -169,7 +153,13 @@ function useEspeonTemplate() {
 			// SectionShell adds one point before the heading text when it draws an icon.
 			sectionHeadingContainer: { columnGap: Math.max(0, markerSize + metrics.itemGapX - headingMarkerSize - 1) },
 			item: { rowGap: metrics.gapY(0.35) },
-			richListItemMarker: { ...base.richListItemMarker, color: markerColor },
+			// The bullet starts at the text's edge, in line with plain paragraphs, instead of indented by its box.
+			richListItemMarker: {
+				...base.richListItemMarker,
+				color: markerColor,
+				width: metadata.typography.body.fontSize * 0.6,
+				textAlign: r.rtl ? "right" : "left",
+			},
 			sectionHeading: {
 				color: primary,
 				textTransform: "uppercase",

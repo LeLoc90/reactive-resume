@@ -95,6 +95,7 @@ type SectionShellProps = {
 type SectionItemsProps = {
 	children: ReactNode;
 	columns?: number;
+	style?: StyleInput;
 };
 
 type SectionItemProps = {
@@ -430,7 +431,7 @@ const SectionShell = ({ sectionId, title, showHeading = true, children }: Sectio
 	);
 };
 
-const SectionItems = ({ children, columns = 1 }: SectionItemsProps) => {
+const SectionItems = ({ children, columns = 1, style }: SectionItemsProps) => {
 	const data = useRender();
 	const sectionNodeKey = useSemanticNodeKey();
 	const sectionItemsNodeKey = sectionNodeKey ? semanticNodeKeys.sectionItems(sectionNodeKey) : undefined;
@@ -479,7 +480,7 @@ const SectionItems = ({ children, columns = 1 }: SectionItemsProps) => {
 					<SectionItemsContext.Provider value={context}>
 						<View
 							{...resolvedPdfFlowProps(resolved)}
-							style={composeStyles(layout.containerStyle, sectionItemsStyle, resolved.style)}
+							style={composeStyles(layout.containerStyle, sectionItemsStyle, style, resolved.style)}
 						>
 							{rows.map((row, rowIndex) => (
 								<View key={getRowKey(row, rowIndex)} style={composeStyles(layout.rowStyle, rtlRowStyle)}>
@@ -500,7 +501,7 @@ const SectionItems = ({ children, columns = 1 }: SectionItemsProps) => {
 				<SectionItemsContext.Provider value={context}>
 					<View
 						{...resolvedPdfFlowProps(resolved)}
-						style={composeStyles(layout.containerStyle, sectionItemsStyle, resolved.style)}
+						style={composeStyles(layout.containerStyle, sectionItemsStyle, style, resolved.style)}
 					>
 						{resolvedChildren}
 					</View>
@@ -514,7 +515,7 @@ const SectionItems = ({ children, columns = 1 }: SectionItemsProps) => {
 			<SectionItemsContext.Provider value={context}>
 				<View
 					{...resolvedPdfFlowProps(resolved)}
-					style={composeStyles(layout.containerStyle, sectionItemsStyle, timelineItemsStyle, resolved.style)}
+					style={composeStyles(layout.containerStyle, sectionItemsStyle, timelineItemsStyle, style, resolved.style)}
 				>
 					<SemanticTemplatePartView
 						ownerNodeKey={sectionItemsNodeKey}
@@ -896,10 +897,11 @@ type EntryHeaderLayoutProps = {
 	/** Everything but the lead and the date, drawn as one line of text. */
 	runs: readonly SemanticTextRun[];
 	date: SemanticTextRun;
+	titleStyle?: StyleInput;
 };
 
 /** The compact, date-column and eyebrow headers; the stacked and one-line ones stay with their sections. */
-const EntryHeaderLayout = ({ entry, lead, runs, date }: EntryHeaderLayoutProps) => {
+const EntryHeaderLayout = ({ entry, lead, runs, date, titleStyle }: EntryHeaderLayoutProps) => {
 	const data = useRender();
 	const splitRowStyle = useSectionSplitRowStyle();
 	const alignEndStyle = useRowEndStyle(splitRowStyle);
@@ -910,7 +912,7 @@ const EntryHeaderLayout = ({ entry, lead, runs, date }: EntryHeaderLayoutProps) 
 			field={lead.field}
 			website={lead.website}
 			bold={lead.bold}
-			style={entry.layout === "eyebrow" ? { fontSize: fontSize * 1.15 } : undefined}
+			style={composeStyles(entry.layout === "eyebrow" ? { fontSize: fontSize * 1.15 } : undefined, titleStyle)}
 		>
 			{lead.value}
 		</ItemTitle>
@@ -1465,28 +1467,32 @@ const DatedItemSection = ({
 	const splitRowStyle = useSectionSplitRowStyle();
 	const alignEndStyle = useRowEndStyle(splitRowStyle);
 	const entry = useEntryHeader(sectionType, section.columns);
+	// Espeon sets its projects apart: each one stays on one page, its name is a point larger than the body, and it stands
+	// further from the next project than its own lines stand from each other.
+	const espeonProjects = data.metadata.template === "espeon" && sectionType === "projects";
 
 	if (items.length === 0) return null;
 
 	return (
 		<SectionShell sectionId={sectionId} title={section.title}>
-			<SectionItems columns={section.columns}>
+			<SectionItems
+				columns={section.columns}
+				style={espeonProjects ? { rowGap: getTemplateMetrics(data.metadata.page).gapY(3) } : undefined}
+			>
 				{items.map((item) => {
 					const fields = item as unknown as Record<string, string>;
 					return (
-						<SectionItem
-							key={item.id}
-							itemId={item.id}
-							indent={entry.itemIndent}
-							keepTogether={data.metadata.template === "espeon" && sectionType === "projects"}
-						>
-							<SectionItemHeader style={entry.headerStyle}>
+						<SectionItem key={item.id} itemId={item.id} indent={entry.itemIndent} keepTogether={espeonProjects}>
+							<SectionItemHeader
+								style={composeStyles(entry.headerStyle, espeonProjects ? { alignItems: "baseline" } : undefined)}
+							>
 								{entry.layout === "date-column" ? (
 									<EntryHeaderLayout
 										entry={entry}
 										lead={{ field: titleField, value: fields[titleField] ?? "", website: item.website }}
 										runs={subtitleField ? [{ field: subtitleField, value: fields[subtitleField] ?? "" }] : []}
 										date={{ field: dateField, value: fields[dateField] ?? "" }}
+										titleStyle={espeonProjects ? { fontSize: data.metadata.typography.body.fontSize + 1 } : undefined}
 									/>
 								) : (
 									<>

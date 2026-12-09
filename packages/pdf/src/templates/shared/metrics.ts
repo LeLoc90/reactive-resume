@@ -5,7 +5,7 @@ type PageMetricsInput = Pick<ResumeData["metadata"]["page"], "gapX" | "gapY" | "
 export const inlineSkillsColumnGap = 4;
 
 export const getDateColumnMetrics = (fontSize: number, gapX: number, template?: string) => ({
-	dateWidth: fontSize * (template === "espeon" ? 8.1 : 11),
+	dateWidth: fontSize * (template === "espeon" ? 9 : 11),
 	dateGap: gapX * 2,
 });
 
